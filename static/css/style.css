@@ -414,3 +414,28 @@ footer.ft { text-align: center; color: var(--muted); font-size: .85rem; padding:
     .hero { padding: 22px; }
     .hero h1 { font-size: 1.35rem; }
 }
+
+/* ------------------------------------------------- توقيع المطوّر */
+footer.ft { padding-top: 34px; }
+
+.credit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    margin-bottom: 10px;
+}
+
+.credit-pic {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--card);
+    box-shadow: 0 2px 10px rgba(15, 45, 92, .18);
+    background: var(--card);
+}
+
+.credit-txt { text-align: start; line-height: 1.5; }
+.credit-txt b { display: block; color: var(--navy); font-size: .95rem; }
+.credit-txt small { color: var(--muted); font-size: .8rem; }
