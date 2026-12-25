@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Chapter {{ ch.num }} — {{ ch.title_ar }}{% endblock %}
+
+{% macro render_block(b) %}
+    {% if b.t == 'p' %}
+        <p><span class="ar">{{ b.ar|safe }}</span><span class="en">{{ b.en|safe }}</span></p>
+
+    {% elif b.t == 'list' %}
+        <ul class="ar">{% for i in b.ar %}<li>{{ i|safe }}</li>{% endfor %}</ul>
+        <ul class="en">{% for i in b.en %}<li>{{ i|safe }}</li>{% endfor %}</ul>
+
+    {% elif b.t == 'code' %}
+        <pre class="code">{{ b.code }}</pre>
+        {% if b.out %}<div class="out-box">{{ b.out }}</div>{% endif %}
+
+    {% elif b.t == 'table' %}
+        <table class="tbl">
+            <tr>{% for h in b.head %}<th>{{ h|safe }}</th>{% endfor %}</tr>
+            {% for row in b.rows %}
+            <tr>{% for cell in row %}<td>{{ cell|safe }}</td>{% endfor %}</tr>
+            {% endfor %}
+        </table>
+
+    {% elif b.t == 'note' %}
+        <div class="note">💡 <span class="ar">{{ b.ar|safe }}</span><span class="en">{{ b.en|safe }}</span></div>
+
+    {% elif b.t == 'warn' %}
+        <div class="warn">⚠️ <span class="ar">{{ b.ar|safe }}</span><span class="en">{{ b.en|safe }}</span></div>
+    {% endif %}
+{% endmacro %}
+
+{% block content %}
+<div class="page-head" style="border-inline-start: 6px solid {{ ch.color }}">
+    <span class="ch-icon">{{ ch.icon }}</span>
+    <div>
+        <small>CHAPTER {{ ch.num }}</small>
+        <h1><span class="ar">{{ ch.title_ar }}</span><span class="en">{{ ch.title_en }}</span></h1>
+    </div>
+    <a class="btn ghost" href="/" style="margin-inline-start:auto">
+        <span class="ar">رجوع</span><span class="en">Back</span></a>
+</div>
+
+<div class="tabs">
+    <button class="tab active" data-view="lesson">
+        <span class="ar">📖 الدرس</span><span class="en">📖 Lesson</span></button>
+    <button class="tab" data-view="quiz">
+        <span class="ar">📝 كويز الشابتر ({{ questions|length }})</span>
+        <span class="en">📝 Chapter quiz ({{ questions|length }})</span></button>
+</div>
+
+<!-- ============================ LESSON ============================ -->
+<div id="view-lesson">
+    <div style="margin-bottom:14px; display:flex; gap:9px; flex-wrap:wrap">
+        <button class="btn ghost" id="expandAll" type="button">
+            <span class="ar">فتح الكل</span><span class="en">Expand all</span></button>
+        <button class="btn ghost" id="collapseAll" type="button">
+            <span class="ar">طي الكل</span><span class="en">Collapse all</span></button>
+    </div>
+
+    {% for sec in ch.sections %}
+    <div class="section {{ '' if loop.first else 'closed' }}">
+        <h2>
+            <span class="ar">{{ sec.title_ar }}</span>
+            <span class="en">{{ sec.title_en }}</span>
+        </h2>
+        <div class="section-body">
+            {% for b in sec.blocks %}{{ render_block(b) }}{% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+
+    <div style="text-align:center; margin-top:22px">
+        <button class="btn gold" id="goQuiz" type="button">
+            <span class="ar">خلصت الدرس — ابدأ الكويز 📝</span>
+            <span class="en">Done reading — start the quiz 📝</span></button>
+    </div>
+</div>
+
+<!-- ============================ QUIZ ============================ -->
+<div id="view-quiz" style="display:none">
+    <div class="quiz-wrap" id="quizBox"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const CHAPTER_ID = {{ ch.id }};
+
+/* --- التبديل بين الدرس والكويز --- */
+const tabs = document.querySelectorAll('.tab');
+function showView(name) {
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.view === name));
+    document.getElementById('view-lesson').style.display = name === 'lesson' ? '' : 'none';
+    document.getElementById('view-quiz').style.display = name === 'quiz' ? '' : 'none';
+    window.scrollTo({top: 0, behavior: 'smooth'});
+    if (name === 'quiz' && !window.__quizLoaded) {
+        window.__quizLoaded = true;
+        startQuiz('/api/questions/' + CHAPTER_ID, document.getElementById('quizBox'), CHAPTER_ID);
+    }
+}
+tabs.forEach(t => t.addEventListener('click', () => showView(t.dataset.view)));
+document.getElementById('goQuiz').addEventListener('click', () => showView('quiz'));
+
+/* --- الأقسام القابلة للطي --- */
+document.querySelectorAll('.section > h2').forEach(h => {
+    h.addEventListener('click', () => h.parentElement.classList.toggle('closed'));
+});
+document.getElementById('expandAll').addEventListener('click', () =>
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('closed')));
+document.getElementById('collapseAll').addEventListener('click', () =>
+    document.querySelectorAll('.section').forEach(s => s.classList.add('closed')));
+
+highlightCode();
+</script>
+{% endblock %}

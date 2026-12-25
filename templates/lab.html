@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+{% block title %}المختبر التفاعلي — CPIT 110{% endblock %}
+
+{% block content %}
+<div class="page-head" style="border-inline-start:6px solid #7c3aed">
+    <span class="ch-icon">🧪</span>
+    <div>
+        <small>INTERACTIVE LAB</small>
+        <h1><span class="ar">المختبر التفاعلي</span><span class="en">Interactive Lab</span></h1>
+        <small class="ar">جرّب الأوامر وشوف الناتج فوراً — ينفّذها بايثون على جهازك</small>
+        <small class="en">Try the operators and see the output — executed by Python on your machine</small>
+    </div>
+</div>
+
+<!-- ============ 1) المعاملات الحسابية ============ -->
+<div class="lab-card">
+    <h3><span class="ar">① المعاملات الحسابية</span><span class="en">① Arithmetic operators</span></h3>
+    <div class="hint">
+        <span class="ar">جرّب الفرق بين / و // و % — السؤال الكلاسيكي في الاختبار.</span>
+        <span class="en">Compare /, // and % — a classic exam question.</span>
+    </div>
+    <div class="lab-row">
+        <input class="fld" id="opA" type="number" value="42" style="width:95px">
+        <select class="fld" id="opSign">
+            <option value="+">+</option><option value="-">-</option>
+            <option value="*">*</option><option value="/">/</option>
+            <option value="//" selected>//</option><option value="%">%</option>
+            <option value="**">**</option>
+        </select>
+        <input class="fld" id="opB" type="number" value="5" style="width:95px">
+        <button class="btn" id="opRun" type="button">
+            <span class="ar">احسب</span><span class="en">Run</span></button>
+    </div>
+    <div class="lab-out" id="opOut">—</div>
+</div>
+
+<!-- ============ 2) دالة format ============ -->
+<div class="lab-card">
+    <h3><span class="ar">② دالة format</span><span class="en">② The format function</span></h3>
+    <div class="hint">
+        <span class="ar">العرض الكلي يشمل الفاصلة العشرية، والمسافات تُضاف لليمين افتراضياً. الرمز ␣ يمثل مسافة.</span>
+        <span class="en">Total width includes the decimal point. ␣ marks a space.</span>
+    </div>
+    <div class="lab-row">
+        <span>format(</span>
+        <input class="fld" id="fmtVal" value="12.6722" style="width:130px">
+        <span>, "</span>
+        <input class="fld" id="fmtSpec" value="8.3f" style="width:90px">
+        <span>")</span>
+        <button class="btn" id="fmtRun" type="button">
+            <span class="ar">نسّق</span><span class="en">Format</span></button>
+    </div>
+    <div class="lab-out" id="fmtOut">—</div>
+</div>
+
+<!-- ============ 3) دالة range ============ -->
+<div class="lab-card">
+    <h3><span class="ar">③ دالة range</span><span class="en">③ The range function</span></h3>
+    <div class="hint">
+        <span class="ar">الحد الأعلى غير مشمول أبداً. جرّب خطوة سالبة للعد التنازلي.</span>
+        <span class="en">The stop value is never included. Try a negative step.</span>
+    </div>
+    <div class="lab-row">
+        <span>range(</span>
+        <input class="fld" id="rgA" type="number" value="3" style="width:80px">
+        <span>,</span>
+        <input class="fld" id="rgB" type="number" value="9" style="width:80px">
+        <span>,</span>
+        <input class="fld" id="rgK" type="number" value="2" style="width:80px">
+        <span>)</span>
+        <button class="btn" id="rgRun" type="button">
+            <span class="ar">ولّد</span><span class="en">Generate</span></button>
+    </div>
+    <div class="lab-out" id="rgOut">—</div>
+</div>
+
+<!-- ============ 4) التعبير المنطقي ============ -->
+<div class="lab-card">
+    <h3><span class="ar">④ التعابير المنطقية</span><span class="en">④ Boolean expressions</span></h3>
+    <div class="hint">
+        <span class="ar">اكتب تعبيراً مثل: not (True and False) or 20 &gt; 10</span>
+        <span class="en">Type an expression such as: not (True and False) or 20 &gt; 10</span>
+    </div>
+    <div class="lab-row">
+        <input class="fld grow" id="boolExpr" value="not (True and False) and 20 > 10">
+        <button class="btn" id="boolRun" type="button">
+            <span class="ar">قيّم</span><span class="en">Evaluate</span></button>
+    </div>
+    <div class="lab-out" id="boolOut">—</div>
+</div>
+
+<!-- ============ 5) تتبّع حلقة while ============ -->
+<div class="lab-card">
+    <h3><span class="ar">⑤ تتبّع حلقة while خطوة بخطوة</span><span class="en">⑤ Trace a while loop</span></h3>
+    <pre class="code">count = 0
+while count &lt; N:
+    print("Programming is fun!")
+    count = count + 1</pre>
+    <div class="lab-row">
+        <span>N =</span>
+        <input class="fld" id="whN" type="number" value="3" min="1" max="12" style="width:80px">
+        <button class="btn" id="whRun" type="button">
+            <span class="ar">تتبّع</span><span class="en">Trace</span></button>
+    </div>
+    <div class="lab-out" id="whOut">—</div>
+</div>
+
+<!-- ============ 6) أي تعبير بايثون ============ -->
+<div class="lab-card">
+    <h3><span class="ar">⑥ نفّذ أي تعبير بايثون</span><span class="en">⑥ Run any Python expression</span></h3>
+    <div class="hint">
+        <span class="ar">مثل: max(18, 81, 108) أو int(8.9) أو round(5.5) أو 45 + 43 % 5 * (23 * 3 % 2)</span>
+        <span class="en">For example: max(18, 81, 108) or int(8.9) or round(5.5)</span>
+    </div>
+    <div class="lab-row">
+        <input class="fld grow" id="pyExpr" value="45 + 43 % 5 * (23 * 3 % 2)">
+        <button class="btn gold" id="pyRun" type="button">
+            <span class="ar">نفّذ</span><span class="en">Run</span></button>
+    </div>
+    <div class="lab-out" id="pyOut">—</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+highlightCode();
+
+function runServer(expr, outEl) {
+    outEl.textContent = '…';
+    fetch('/api/run', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({expr: expr})
+    }).then(r => r.json()).then(d => {
+        if (d.ok) outEl.innerHTML = esc(expr) + '\n→ ' + esc(d.result) + '   (' + d.type + ')';
+        else outEl.innerHTML = '<span class="err">' + esc(d.error) + '</span>';
+    });
+}
+
+/* ① */
+document.getElementById('opRun').addEventListener('click', () => {
+    const a = document.getElementById('opA').value;
+    const b = document.getElementById('opB').value;
+    const s = document.getElementById('opSign').value;
+    runServer(a + ' ' + s + ' ' + b, document.getElementById('opOut'));
+});
+
+/* ② */
+document.getElementById('fmtRun').addEventListener('click', () => {
+    const v = document.getElementById('fmtVal').value;
+    const sp = document.getElementById('fmtSpec').value;
+    const out = document.getElementById('fmtOut');
+    out.textContent = '…';
+    fetch('/api/run', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({expr: 'format(' + v + ', "' + sp + '")'})
+    }).then(r => r.json()).then(d => {
+        if (!d.ok) { out.innerHTML = '<span class="err">' + esc(d.error) + '</span>'; return; }
+        const raw = d.result.slice(1, -1);
+        out.textContent = 'format(' + v + ', "' + sp + '")\n→ [' + raw + ']\n→ ' +
+            raw.replace(/ /g, '␣') + '   (len = ' + raw.length + ')';
+    });
+});
+
+/* ③ */
+document.getElementById('rgRun').addEventListener('click', () => {
+    const a = document.getElementById('rgA').value;
+    const b = document.getElementById('rgB').value;
+    const k = document.getElementById('rgK').value;
+    const out = document.getElementById('rgOut');
+    if (parseInt(k) === 0) { out.innerHTML = '<span class="err">step لا يمكن أن يكون صفراً</span>'; return; }
+    runServer('range(' + a + ', ' + b + ', ' + k + ')', out);
+});
+
+/* ④ */
+document.getElementById('boolRun').addEventListener('click', () => {
+    runServer(document.getElementById('boolExpr').value, document.getElementById('boolOut'));
+});
+
+/* ⑤ */
+document.getElementById('whRun').addEventListener('click', () => {
+    const n = Math.min(12, Math.max(1, parseInt(document.getElementById('whN').value) || 1));
+    let lines = ['count = 0'], count = 0;
+    while (count < n) {
+        lines.push('(' + count + ' < ' + n + ') ' + T('صحيح', 'is True') + '  →  print  →  count = ' + (count + 1));
+        count++;
+    }
+    lines.push('(' + count + ' < ' + n + ') ' + T('خطأ → تنتهي الحلقة', 'is False → loop ends'));
+    lines.push('');
+    lines.push(T('عدد مرات الطباعة', 'Times printed') + ': ' + n);
+    document.getElementById('whOut').textContent = lines.join('\n');
+});
+
+/* ⑥ */
+document.getElementById('pyRun').addEventListener('click', () => {
+    runServer(document.getElementById('pyExpr').value, document.getElementById('pyOut'));
+});
+document.getElementById('pyExpr').addEventListener('keydown', e => {
+    if (e.key === 'Enter') document.getElementById('pyRun').click();
+});
+</script>
+{% endblock %}

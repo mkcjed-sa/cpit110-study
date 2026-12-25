@@ -1,0 +1,3306 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPIT 110 — منصة المراجعة التفاعلية</title>
+<meta name="claude:search" content="Bilingual Arabic-English study platform for the university course CPIT 110 Problem Solving and Programming with Python. Seven chapters of lesson notes taken from the course slides, plus 76 multiple-choice exam-style questions with explanations, a customisable full exam, and an interactive lab for trying arithmetic operators, the format function, range, boolean expressions and while-loop tracing. Looks like a clean navy and gold revision website with collapsible lesson sections and quiz cards.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%98%3C/text%3E%3C/svg%3E">
+<style>
+/* ===========================================================
+   CPIT 110 — منصة المراجعة التفاعلية
+   =========================================================== */
+
+:root {
+    --navy: #0f2d5c;
+    --navy-light: #1b4a8f;
+    --gold: #f2b705;
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --text: #16202e;
+    --muted: #64748b;
+    --line: #e3e8f0;
+    --green: #16a34a;
+    --red: #dc2626;
+    --code-bg: #0f172a;
+    --radius: 14px;
+    --shadow: 0 1px 2px rgba(15, 45, 92, .06), 0 8px 24px rgba(15, 45, 92, .07);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", Arial, sans-serif;
+    line-height: 1.8;
+    direction: rtl;
+}
+
+body.lang-en { direction: ltr; }
+body.lang-en .ar { display: none; }
+body:not(.lang-en) .en { display: none; }
+
+a { color: var(--navy-light); text-decoration: none; }
+
+/* ------------------------------------------------- Header */
+header.topbar {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: #fff;
+    padding: 0 20px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 2px 14px rgba(15, 45, 92, .25);
+}
+
+.topbar-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    height: 62px;
+}
+
+.brand {
+    font-weight: 700;
+    font-size: 1.12rem;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    white-space: nowrap;
+}
+
+.brand span.badge-course {
+    background: var(--gold);
+    color: #35270a;
+    border-radius: 7px;
+    padding: 2px 9px;
+    font-size: .8rem;
+    font-weight: 800;
+}
+
+nav.main-nav { display: flex; gap: 4px; margin-inline-start: auto; align-items: center; }
+
+nav.main-nav a {
+    color: #dbe6f7;
+    padding: 7px 14px;
+    border-radius: 9px;
+    font-size: .95rem;
+    font-weight: 600;
+    transition: .15s;
+}
+
+nav.main-nav a:hover { background: rgba(255, 255, 255, .13); color: #fff; }
+nav.main-nav a.active { background: rgba(255, 255, 255, .2); color: #fff; }
+
+.lang-btn {
+    background: var(--gold);
+    color: #35270a;
+    border: 0;
+    border-radius: 9px;
+    padding: 7px 14px;
+    font-weight: 800;
+    cursor: pointer;
+    font-size: .9rem;
+    font-family: inherit;
+}
+.lang-btn:hover { filter: brightness(1.08); }
+
+/* ------------------------------------------------- Layout */
+main { max-width: 1100px; margin: 0 auto; padding: 28px 20px 70px; }
+
+.hero {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 30px 32px;
+    box-shadow: var(--shadow);
+    margin-bottom: 26px;
+    border-top: 4px solid var(--gold);
+}
+
+.hero h1 { margin: 0 0 8px; font-size: 1.75rem; color: var(--navy); }
+.hero p { margin: 0; color: var(--muted); }
+
+.stat-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 20px; }
+
+.stat {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 12px 18px;
+    min-width: 128px;
+}
+.stat b { display: block; font-size: 1.5rem; color: var(--navy); line-height: 1.3; }
+.stat small { color: var(--muted); }
+
+/* ------------------------------------------------- Chapter cards */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+
+.ch-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    border-top: 4px solid var(--navy);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    transition: .18s;
+}
+.ch-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(15, 45, 92, .14); }
+.ch-card .ch-top { display: flex; align-items: center; gap: 11px; }
+.ch-card .ch-icon { font-size: 1.8rem; }
+.ch-card .ch-num { color: var(--muted); font-size: .82rem; font-weight: 700; letter-spacing: .5px; }
+.ch-card h3 { margin: 0; font-size: 1.1rem; color: var(--navy); }
+.ch-card p { margin: 0; color: var(--muted); font-size: .9rem; flex: 1; }
+
+.bar { height: 7px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--green); border-radius: 99px; }
+
+.ch-meta { display: flex; justify-content: space-between; font-size: .82rem; color: var(--muted); }
+
+.btn {
+    display: inline-block;
+    background: var(--navy);
+    color: #fff;
+    border: 0;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: .95rem;
+    transition: .15s;
+}
+.btn:hover { background: var(--navy-light); }
+.btn.gold { background: var(--gold); color: #35270a; }
+.btn.ghost { background: transparent; color: var(--navy); border: 2px solid var(--line); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ------------------------------------------------- Lesson */
+.page-head {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.page-head .ch-icon { font-size: 2.4rem; }
+.page-head h1 { margin: 0; font-size: 1.5rem; color: var(--navy); }
+.page-head small { color: var(--muted); }
+
+.tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+.tab {
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    padding: 9px 20px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--muted);
+    font-size: .95rem;
+}
+.tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+.section {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+    overflow: hidden;
+}
+
+.section > h2 {
+    margin: 0;
+    padding: 16px 22px;
+    font-size: 1.05rem;
+    color: var(--navy);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(90deg, rgba(242, 183, 5, .09), transparent);
+    user-select: none;
+}
+.section > h2::after { content: "▾"; margin-inline-start: auto; color: var(--muted); transition: .2s; }
+.section.closed > h2::after { transform: rotate(-90deg); }
+.section.closed .section-body { display: none; }
+
+.section-body { padding: 4px 22px 20px; border-top: 1px solid var(--line); }
+
+.section-body p { margin: 12px 0; }
+.section-body ul { margin: 10px 0; padding-inline-start: 22px; }
+.section-body li { margin: 6px 0; }
+
+pre.code {
+    background: var(--code-bg);
+    color: #e2e8f0;
+    padding: 15px 18px;
+    border-radius: 11px;
+    overflow-x: auto;
+    direction: ltr;
+    text-align: left;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: .9rem;
+    line-height: 1.65;
+    margin: 12px 0;
+    white-space: pre;
+}
+pre.code .cmt { color: #7f93b0; }
+pre.code .kw { color: #f0a500; }
+pre.code .str { color: #86efac; }
+pre.code .num { color: #93c5fd; }
+
+.out-box {
+    background: #06281a;
+    color: #a7f3d0;
+    border-inline-start: 4px solid var(--green);
+    padding: 11px 16px;
+    border-radius: 9px;
+    direction: ltr;
+    text-align: left;
+    font-family: "Consolas", monospace;
+    font-size: .88rem;
+    white-space: pre-wrap;
+    margin: -4px 0 12px;
+}
+
+table.tbl { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: .93rem; }
+table.tbl th {
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 12px;
+    text-align: start;
+    font-weight: 700;
+}
+table.tbl td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.tbl tr:nth-child(even) td { background: #fafbfe; }
+
+.note, .warn {
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 13px 0;
+    font-size: .95rem;
+}
+.note { background: #eff6ff; border-inline-start: 4px solid var(--navy-light); }
+.warn { background: #fef3c7; border-inline-start: 4px solid #d97706; }
+
+/* ------------------------------------------------- Quiz */
+.quiz-wrap { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 26px; }
+
+.q-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+.q-counter { font-weight: 800; color: var(--navy); }
+.q-progress { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; margin-bottom: 20px; }
+.q-progress > i { display: block; height: 100%; background: var(--gold); transition: width .3s; }
+
+.q-text {
+    font-size: 1.04rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    white-space: pre-wrap;
+    direction: ltr;
+    text-align: left;
+}
+.q-text-ar { color: var(--muted); margin-bottom: 18px; font-size: .97rem; }
+
+.opt {
+    display: block;
+    width: 100%;
+    text-align: start;
+    background: #fff;
+    border: 2px solid var(--line);
+    border-radius: 11px;
+    padding: 12px 16px;
+    margin-bottom: 9px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: .97rem;
+    transition: .13s;
+    white-space: pre-wrap;
+    color: var(--text);
+}
+.opt:hover:not(:disabled) { border-color: var(--navy-light); background: #f8fbff; }
+.opt.correct { border-color: var(--green); background: #ecfdf5; font-weight: 700; }
+.opt.wrong { border-color: var(--red); background: #fef2f2; }
+.opt:disabled { cursor: default; }
+.opt .letter {
+    display: inline-block;
+    width: 26px; height: 26px;
+    line-height: 26px;
+    text-align: center;
+    border-radius: 7px;
+    background: var(--bg);
+    font-weight: 800;
+    margin-inline-end: 10px;
+    font-size: .85rem;
+    color: var(--navy);
+}
+
+.feedback { border-radius: 11px; padding: 14px 17px; margin-top: 14px; display: none; }
+.feedback.show { display: block; }
+.feedback.ok { background: #ecfdf5; border-inline-start: 4px solid var(--green); }
+.feedback.no { background: #fef2f2; border-inline-start: 4px solid var(--red); }
+.feedback b { display: block; margin-bottom: 4px; }
+
+.result { text-align: center; padding: 20px 10px; }
+.result .score { font-size: 3.2rem; font-weight: 800; color: var(--navy); line-height: 1.1; }
+.result .pct { color: var(--muted); margin-bottom: 18px; }
+
+.review-item { border: 1px solid var(--line); border-radius: 10px; padding: 12px 15px; margin-bottom: 9px; text-align: start; }
+.review-item.bad { border-inline-start: 4px solid var(--red); }
+.review-item.good { border-inline-start: 4px solid var(--green); }
+.review-item .rq { font-size: .9rem; direction: ltr; text-align: left; white-space: pre-wrap; }
+.review-item .ra { font-size: .88rem; color: var(--muted); margin-top: 5px; }
+
+/* ------------------------------------------------- Lab */
+.lab-card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; margin-bottom: 16px; }
+.lab-card h3 { margin: 0 0 6px; color: var(--navy); font-size: 1.08rem; }
+.lab-card .hint { color: var(--muted); font-size: .9rem; margin-bottom: 12px; }
+
+/* صفوف المختبر تُعرض من اليسار لليمين لأنها تعابير برمجية */
+.lab-row {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    align-items: center;
+    direction: ltr;
+    justify-content: flex-start;
+}
+input.fld, select.fld {
+    border: 2px solid var(--line);
+    border-radius: 9px;
+    padding: 9px 13px;
+    font-family: "Consolas", monospace;
+    font-size: .95rem;
+    direction: ltr;
+    text-align: left;
+    min-width: 90px;
+}
+input.fld:focus, select.fld:focus { outline: none; border-color: var(--navy-light); }
+input.grow { flex: 1; min-width: 240px; }
+
+.lab-out {
+    margin-top: 13px;
+    background: var(--code-bg);
+    color: #a7f3d0;
+    border-radius: 10px;
+    padding: 13px 16px;
+    direction: ltr;
+    text-align: left;
+    font-family: "Consolas", monospace;
+    font-size: .92rem;
+    white-space: pre-wrap;
+    min-height: 46px;
+}
+.lab-out .err { color: #fca5a5; }
+
+.chips { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; }
+.chip {
+    background: var(--bg);
+    border: 2px solid var(--line);
+    border-radius: 99px;
+    padding: 5px 14px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: .88rem;
+    font-weight: 600;
+}
+.chip.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+footer.ft { text-align: center; color: var(--muted); font-size: .85rem; padding: 26px 10px 40px; }
+
+@media (max-width: 680px) {
+    .topbar-inner { height: auto; flex-wrap: wrap; padding: 10px 0; }
+    nav.main-nav { margin-inline-start: 0; width: 100%; overflow-x: auto; }
+    .hero { padding: 22px; }
+    .hero h1 { font-size: 1.35rem; }
+}
+
+.view { display: none; }
+.view.on { display: block; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#home" data-nav="home">
+      <span class="badge-course">CPIT 110</span>
+      <span class="ar">منصة المراجعة التفاعلية</span>
+      <span class="en">Interactive Study Platform</span>
+    </a>
+    <nav class="main-nav">
+      <a href="#home" data-nav="home" class="active"><span class="ar">الرئيسية</span><span class="en">Home</span></a>
+      <a href="#exam" data-nav="exam"><span class="ar">الاختبار الشامل</span><span class="en">Full Exam</span></a>
+      <a href="#lab"  data-nav="lab"><span class="ar">المختبر</span><span class="en">Lab</span></a>
+      <button class="lang-btn" id="langBtn" type="button">EN</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= HOME ================= -->
+<div class="view on" id="v-home">
+  <section class="hero">
+    <h1><span class="ar">مراجعة مقرر حل المشكلات والبرمجة</span>
+        <span class="en">Problem Solving and Programming — Revision</span></h1>
+    <p><span class="ar">سبعة شباتر كاملة من سلايدات المقرر، مع أسئلة بنفس نظام كويزات الدكتور، ومختبر تفاعلي.</span>
+       <span class="en">Seven chapters, questions in the course quiz format, and an interactive lab.</span></p>
+    <div class="stat-row">
+      <div class="stat"><b>7</b><small class="ar">شابتر</small><small class="en">Chapters</small></div>
+      <div class="stat"><b>76</b><small class="ar">سؤال</small><small class="en">Questions</small></div>
+      <div class="stat"><b id="solvedStat">—</b><small class="ar">أفضل نتيجة شاملة</small><small class="en">Best exam</small></div>
+    </div>
+    <div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap">
+      <a class="btn gold" href="#exam" data-nav="exam"><span class="ar">ابدأ اختباراً شاملاً</span><span class="en">Start a full exam</span></a>
+      <a class="btn ghost" href="#lab" data-nav="lab"><span class="ar">جرّب المختبر</span><span class="en">Open the lab</span></a>
+      <button class="btn ghost" id="resetBtn" type="button"><span class="ar">تصفير التقدّم</span><span class="en">Reset progress</span></button>
+    </div>
+  </section>
+  <div class="grid" id="chGrid"></div>
+</div>
+
+<!-- ================= CHAPTERS ================= -->
+<div class="view" id="v-ch1">
+    
+<div class="page-head" style="border-inline-start: 6px solid #2563eb">
+    <span class="ch-icon">🧩</span>
+    <div>
+        <small>CHAPTER 1</small>
+        <h1><span class="ar">مقدمة في حل المشكلات والبرمجة</span><span class="en">Introduction to Problem-Solving and Programming</span></h1>
+    </div>
+    <a class="btn ghost" href="#home" data-nav="home" style="margin-inline-start:auto">
+        <span class="ar">رجوع</span><span class="en">Back</span></a>
+</div>
+
+<div class="tabs">
+    <button class="tab active" data-view="lesson">
+        <span class="ar">📖 الدرس</span><span class="en">📖 Lesson</span></button>
+    <button class="tab" data-view="quiz">
+        <span class="ar">📝 كويز الشابتر (12)</span>
+        <span class="en">📝 Chapter quiz (12)</span></button>
+</div>
+
+<!-- ============================ LESSON ============================ -->
+<div id="view-lesson">
+    <div style="margin-bottom:14px; display:flex; gap:9px; flex-wrap:wrap">
+        <button class="btn ghost" id="expandAll" type="button">
+            <span class="ar">فتح الكل</span><span class="en">Expand all</span></button>
+        <button class="btn ghost" id="collapseAll" type="button">
+            <span class="ar">طي الكل</span><span class="en">Collapse all</span></button>
+    </div>
+
+    
+    <div class="section ">
+        <h2>
+            <span class="ar">1.1 حل المشكلات والخوارزميات</span>
+            <span class="en">1.1 Problem-Solving &amp; Algorithms</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <p><span class="ar">علوم الحاسب تُلخَّص بكلمتين: حل المشكلات. المطلوب دائماً هو تطوير خوارزمية تحل المشكلة.</span><span class="en">Computer Science can be summarized in two words: problem solving. Given a problem, the goal is to develop an algorithm that solves it.</span></p>
+
+    
+
+    
+        <p><span class="ar">الخوارزمية (Algorithm) هي مجموعة خطوات تحل مشكلة معينة، ولازم تكون:</span><span class="en">An algorithm is a set of steps that solves a specific problem. The steps must be:</span></p>
+
+    
+
+    
+        <ul class="ar"><li>واضحة (Obvious) — كل خطوة مفهومة ولا تحتاج تفسير</li><li>منطقية (Logical) — ما تستخدم شيئاً غير معرّف</li><li>متسلسلة (Sequential) — بالترتيب الصحيح</li></ul>
+        <ul class="en"><li>Obvious — each step is clear and needs no interpretation</li><li>Logical — does not use undefined things</li><li>Sequential — in the correct order</li></ul>
+
+    
+
+    
+        <div class="note">💡 <span class="ar">تشبيه السلايدات: الخوارزمية مثل وصفة الطبخ — تتبع الخطوات بالترتيب فتصل للنتيجة.</span><span class="en">The slides' analogy: an algorithm is like a recipe — follow the steps in order and you get the result.</span></div>
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">متى تكون الخوارزمية سيئة؟ (مثال مساحة المستطيل)</span>
+            <span class="en">When is an algorithm bad? (Rectangle area example)</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <pre class="code">الحل الجيد (Solution A):
+1. اطلب من المستخدم إدخال Width
+2. اطلب من المستخدم إدخال Height
+3. اجعل Area = Width × Height
+4. اعرض Area للمستخدم</pre>
+        
+
+    
+
+    
+        <table class="tbl">
+            <tr><th>الحل</th><th>العيب</th><th>نوع المشكلة</th></tr>
+            
+            <tr><td>B</td><td>الخطوة 3 تقول Calculate Area بدون توضيح كيف</td><td>غير واضحة (not obvious)</td></tr>
+            
+            <tr><td>C</td><td>استخدام Width و Height قبل إدخالهما</td><td>ترتيب خاطئ (not sequential)</td></tr>
+            
+            <tr><td>D</td><td>استخدام متغيرات لم تُعرّف إطلاقاً</td><td>غير منطقية (illogical)</td></tr>
+            
+            <tr><td>E</td><td>المعادلة W × H × 2 بدل W × H</td><td>نتيجة خاطئة (logical problem)</td></tr>
+            
+        </table>
+
+    
+
+    
+        <div class="note">💡 <span class="ar">احفظ الأربعة أسباب — سؤال متكرر: «لماذا هذه الخوارزمية سيئة؟»</span><span class="en">Memorize these four reasons — a recurring exam question.</span></div>
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">1.2 مرحلتا كتابة البرنامج</span>
+            <span class="en">1.2 The Two Phases of Writing a Program</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <p><span class="ar">الحاسب ليس ذكياً: لا يستطيع تحليل المشكلة وإيجاد الحل. المبرمج (الإنسان) هو من يحلل ويضع التعليمات.</span><span class="en">A computer is not intelligent: it cannot analyze a problem and come up with a solution. The programmer must do that.</span></p>
+
+    
+
+    
+        <table class="tbl">
+            <tr><th>المرحلة</th><th>الخطوات</th></tr>
+            
+            <tr><td>Problem-Solving Phase</td><td>1) Analysis & Specification — فهم المشكلة وما يجب أن يفعله الحل<br>2) General Solution (Algorithm) — تحديد البيانات وتسلسل الخطوات<br>3) Verify — تتبّع الخطوات للتأكد أنها تحل المشكلة فعلاً</td></tr>
+            
+            <tr><td>Implementation Phase</td><td>1) Concrete Solution (Program) — ترجمة الخوارزمية إلى لغة برمجة<br>2) Test — تشغيل البرنامج ومراجعة النتائج يدوياً</td></tr>
+            
+            <tr><td>Maintenance</td><td>تعديل البرنامج لتلبية متطلبات متغيّرة أو تصحيح أخطاء ظهرت أثناء الاستخدام</td></tr>
+            
+        </table>
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">1.3 خطوات تطوير البرنامج (7 خطوات)</span>
+            <span class="en">1.3 Steps in Program Development</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <ul class="ar"><li>تعريف المشكلة بثلاثة أجزاء: المدخلات Inputs، خطوات المعالجة Processing، المخرجات Outputs</li><li>وضع مخطط الحل (تقسيم المشكلة لخطوات أصغر)</li><li>تطوير المخطط إلى خوارزمية كاملة</li><li>اختبار صحة الخوارزمية — مهم جداً وغالباً يُنسى، ويكشف أخطاء المنطق مبكراً</li><li>كتابة (ترميز) الخوارزمية بلغة برمجة محددة</li><li>تشغيل البرنامج على الحاسب لاكتشاف أخطاء: Syntax / Runtime / Logic</li><li>توثيق البرنامج وصيانته</li></ul>
+        <ul class="en"><li>Define the problem: Inputs, Processing steps, Outputs</li><li>Outline the solution (decompose into smaller steps)</li><li>Develop the outline into an algorithm</li><li>Test the algorithm for correctness — very important and often forgotten</li><li>Code the algorithm in a specific programming language</li><li>Run the program to detect syntax, runtime and logic errors</li><li>Document and maintain the program</li></ul>
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">1.4 الخوارزمية والـ Pseudocode والمخطط الانسيابي</span>
+            <span class="en">1.4 Algorithms, Pseudocode &amp; Flowcharts</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <ul class="ar"><li><b>Algorithm</b>: سلسلة خطوات لأداء مهمة محددة، يجب أن تكون واضحة ودقيقة وغير غامضة، وتعطي الحل الصحيح في كل الحالات وتنتهي.</li><li><b>Pseudocode</b>: لغة إنجليزية تشبه الكود لكنها ليست كوداً حقيقياً — طريقة للتعبير عن الخوارزمية.</li><li><b>Flowchart</b>: تمثيل رسومي لتسلسل العمليات في البرنامج.</li></ul>
+        <ul class="en"><li><b>Algorithm</b>: a step-by-step series of instructions; must be clear, precise, unambiguous, correct in all cases, and must end.</li><li><b>Pseudocode</b>: English that looks similar to code but is not actual code.</li><li><b>Flowchart</b>: a graphical representation of the sequence of operations.</li></ul>
+
+    
+
+    
+        <table class="tbl">
+            <tr><th>الرمز Symbol</th><th>الاسم</th><th>الاستخدام</th></tr>
+            
+            <tr><td>⬭</td><td>Oval (بيضاوي)</td><td>بداية أو نهاية البرنامج</td></tr>
+            
+            <tr><td>▱</td><td>Parallelogram (متوازي أضلاع)</td><td>عمليات الإدخال / الإخراج Input / Output</td></tr>
+            
+            <tr><td>▭</td><td>Rectangle (مستطيل)</td><td>عملية معالجة Process — جمع، طرح، قسمة</td></tr>
+            
+            <tr><td>◇</td><td>Diamond (معيّن)</td><td>قرار أو تفرّع Decision (If / Then / Else)</td></tr>
+            
+            <tr><td>→</td><td>Flow line (سهم)</td><td>اتجاه سير المنطق في البرنامج</td></tr>
+            
+        </table>
+
+    
+
+    
+        <div class="note">💡 <span class="ar">البرامج الحقيقية آلاف أو ملايين الأسطر — وصفها بالإنجليزية فقط ينتج كتاباً! لذلك المخطط الانسيابي أوضح وأسرع للفهم.</span><span class="en">Real programs are thousands or millions of lines — describing them in English alone would produce a book.</span></div>
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">1.5 البنى الشرطية (Decision Structures)</span>
+            <span class="en">1.5 Decision Structures</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <pre class="code">if condition then
+    true alternative
+else
+    false alternative
+End if</pre>
+        
+
+    
+
+    
+        <p><span class="ar">التعبير مثل A > B يسمى تعبيراً منطقياً (logical expression): إذا تحقق نفّذ المسار الأول، وإلا نفّذ الثاني.</span><span class="en">An expression such as A > B is a logical expression describing the condition we test.</span></p>
+
+    
+
+    
+        <table class="tbl">
+            <tr><th>المعامل Operator</th><th>الوصف</th></tr>
+            
+            <tr><td>></td><td>أكبر من — Greater than</td></tr>
+            
+            <tr><td><</td><td>أصغر من — Less than</td></tr>
+            
+            <tr><td>==</td><td>يساوي — Equal to</td></tr>
+            
+            <tr><td>>=</td><td>أكبر من أو يساوي</td></tr>
+            
+            <tr><td><=</td><td>أصغر من أو يساوي</td></tr>
+            
+            <tr><td>!=</td><td>لا يساوي — Not equal to</td></tr>
+            
+        </table>
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">1.6 ما هو الحاسب؟</span>
+            <span class="en">1.6 What is a Computer?</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <p><span class="ar">الحاسب جهاز إلكتروني يخزّن ويعالج البيانات، ويتكوّن من Hardware (العناصر المادية المرئية) و Software (التعليمات غير المرئية التي تتحكم بالعتاد).</span><span class="en">A computer is an electronic device that stores and processes data. It includes hardware (visible physical elements) and software (invisible instructions).</span></p>
+
+    
+
+    
+        <ul class="ar"><li>CPU — وحدة المعالجة المركزية</li><li>Memory — الذاكرة</li><li>Storage devices — أقراص وأقراص مدمجة</li><li>Input devices — فأرة ولوحة مفاتيح</li><li>Output devices — شاشات وطابعات</li><li>Communication devices — مودم وبطاقات شبكة</li></ul>
+        <ul class="en"><li>CPU</li><li>Memory</li><li>Storage devices (disks, CDs)</li><li>Input devices (mouse, keyboard)</li><li>Output devices (monitors, printers)</li><li>Communication devices (modems, NICs)</li></ul>
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">1.7 لغات البرمجة — المترجم والمفسّر ⭐</span>
+            <span class="en">1.7 Programming Languages — Compiler vs Interpreter</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <p><span class="ar">ثلاثة مستويات: Machine Language ← Assembly Language ← High-Level Language. اللغات عالية المستوى قريبة من الإنجليزية وسهلة التعلّم، لكن الحاسب لا يفهمها، فنحتاج مترجماً أو مفسّراً.</span><span class="en">Three levels: Machine Language, Assembly Language, High-Level Language. High-level languages are English-like; the computer cannot understand them directly.</span></p>
+
+    
+
+    
+        <table class="tbl">
+            <tr><th></th><th>Interpreter (مفسّر)</th><th>Compiler (مترجم)</th></tr>
+            
+            <tr><td>طريقة العمل</td><td>يقرأ <b>عبارة واحدة</b> من الكود المصدري، يترجمها لكود الآلة، وينفّذها فوراً</td><td>يترجم <b>الكود المصدري كاملاً</b> إلى ملف machine code، ثم يُنفَّذ الملف</td></tr>
+            
+            <tr><td>مثال</td><td>Python</td><td>C / C++</td></tr>
+            
+        </table>
+
+    
+
+    
+        <div class="note">💡 <span class="ar">مصطلحات: التعليمة الواحدة = statement، والبرنامج المكتوب بلغة عالية = source program / source code.</span><span class="en">Terminology: one instruction = a statement; a program written in a high-level language = source code.</span></div>
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">1.8 البداية مع بايثون</span>
+            <span class="en">1.8 Getting Started with Python</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <ul class="ar"><li><b>General-purpose</b> — تصلح لأي مهمة برمجية</li><li><b>Interpreted</b> — تُترجم وتُنفَّذ عبارة واحدة في كل مرة</li><li><b>Object-Oriented</b> — البيانات كائنات تُنشأ من أصناف (classes)</li></ul>
+        <ul class="en"><li><b>General-purpose</b></li><li><b>Interpreted</b></li><li><b>Object-Oriented</b></li></ul>
+
+    
+
+    
+        <table class="tbl">
+            <tr><th></th><th>Interactive Mode</th><th>Script Mode</th></tr>
+            
+            <tr><td>الفكرة</td><td>تكتب سطراً وتشاهد النتيجة فوراً عبر Python Shell (العلامة >>>)</td><td>تكتب الكود في ملف بامتداد .py ثم يُنفّذه المفسّر</td></tr>
+            
+            <tr><td>الفرق 1</td><td>النتيجة تظهر مباشرة بعد ضغط Enter</td><td>يجب إنشاء الملف وحفظه قبل التنفيذ</td></tr>
+            
+            <tr><td>الفرق 2</td><td>لا يمكن تعديل الكود بسهولة</td><td>يوفّر طريقة مباشرة لتعديل الكود</td></tr>
+            
+        </table>
+
+    
+
+    
+        <div class="note">💡 <span class="ar">الـ IDE (مثل PyCharm Community المجاني) تطبيق يوفّر تسهيلات شاملة لتطوير البرامج، وهو الأفضل للبرامج المتوسطة والكبيرة.</span><span class="en">An IDE such as PyCharm Community provides comprehensive facilities for software development.</span></div>
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">تشريح برنامج بايثون ⭐</span>
+            <span class="en">Anatomy of a Python Program</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <pre class="code"># Display two messages
+print(&#34;Welcome to Python&#34;)
+print(&#34;Python is fun&#34;)</pre>
+        <div class="out-box">Welcome to Python
+Python is fun</div>
+
+    
+
+    
+        <ul class="ar"><li><b>Statement</b> — يمثل إجراءً أو سلسلة إجراءات، مثل print("...")</li><li><b>Indentation</b> — المسافة البادئة تهم في بايثون؛ مسافة زائدة في بداية السطر = خطأ. القاعدة: 4 مسافات</li><li><b>لا تضع علامة ترقيم</b> في نهاية الجملة (مثل النقطة) — يسبب خطأ</li><li><b>Case sensitive</b> — Print تختلف عن print</li><li><b>Comment</b> — شرح للمبرمج، يتجاهله المفسّر تماماً</li></ul>
+        <ul class="en"><li><b>Statement</b> — represents an action</li><li><b>Indentation</b> matters in Python; indent four spaces</li><li><b>No punctuation</b> at the end of a statement</li><li><b>Case sensitive</b> — Print is not print</li><li><b>Comment</b> — ignored by the interpreter</li></ul>
+
+    
+
+    
+        <table class="tbl">
+            <tr><th>الرمز</th><th>الاسم</th><th>الوصف</th></tr>
+            
+            <tr><td>( )</td><td>Opening and closing parentheses</td><td>تُستخدم مع الدوال</td></tr>
+            
+            <tr><td>#</td><td>Pound sign</td><td>يسبق سطر التعليق (line comment)</td></tr>
+            
+            <tr><td>" "</td><td>Quotation marks</td><td>تحيط بالنص (string)</td></tr>
+            
+            <tr><td>''' '''</td><td>Paragraph comments</td><td>تحيط بتعليق متعدد الأسطر</td></tr>
+            
+        </table>
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">1.9 أسلوب البرمجة والتوثيق</span>
+            <span class="en">1.9 Programming Style and Documentation</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <ul class="ar"><li>ضع تعليقاً تلخيصياً في بداية البرنامج يشرح ماذا يفعل</li><li>في الواجبات والاختبارات: اكتب اسمك، الشعبة، اسم المدرّس، التاريخ، ووصفاً مختصراً</li><li>اجعل التعليقات مختصرة حتى لا تزدحم بها الشيفرة</li><li>المسافة البادئة: 4 مسافات</li><li>استخدم أسطراً فارغة للفصل بين أجزاء الكود، ومسافات متسقة حول المعاملات</li></ul>
+        <ul class="en"><li>Include a summary comment at the beginning of the program</li><li>In homework and exams include your name, class section, instructor, date, and a brief description</li><li>Keep comments concise</li><li>Indent four spaces</li><li>Use blank lines to separate segments of code</li></ul>
+
+    
+
+    
+        <div class="note">💡 <span class="ar">أسلوب البرمجة والتوثيق لا يقلان أهمية عن كتابة الكود نفسه.</span><span class="en">Programming style and documentation are as important as coding.</span></div>
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">1.10 أنواع الأخطاء البرمجية ⭐⭐</span>
+            <span class="en">1.10 Programming Errors</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <table class="tbl">
+            <tr><th>النوع</th><th>التعريف</th><th>أمثلة</th></tr>
+            
+            <tr><td>Syntax Error</td><td>خطأ في بناء الكود (construction)</td><td>نسيان علامة تنصيص الإغلاق، قوس غير مغلق، مسافة بادئة خاطئة، علامة ترقيم زائدة</td></tr>
+            
+            <tr><td>Runtime Error</td><td>يسبب توقف البرنامج بشكل غير طبيعي أثناء التشغيل</td><td>المستخدم أدخل نصاً بدل رقم، ملف غير موجود</td></tr>
+            
+            <tr><td>Logic Error</td><td>البرنامج يعمل لكن ينتج نتيجة غير صحيحة</td><td>5 / 9 * 35 - 32 بدل 5 / 9 * (35 - 32)</td></tr>
+            
+        </table>
+
+    
+
+    
+        <pre class="code"># Convert Fahrenheit to Celsius  (فيه Logic Error)
+print(&#34;Fahrenheit 35 is Celsius degree &#34;)
+print(5 / 9 * 35 - 32)</pre>
+        <div class="out-box">Fahrenheit 35 is Celsius degree
+-12.555555555555554     ← خطأ! الصحيح 1.66</div>
+
+    
+
+    
+        <div class="note">💡 <span class="ar">في بايثون تُعامَل أخطاء الـ syntax كأخطاء runtime لأن المفسّر يكتشفها وقت التنفيذ. أخطاء Syntax و Runtime سهلة الاكتشاف لأن بايثون يوضّح مكانها، أما Logic Error فهو الأصعب.</span><span class="en">In Python, syntax errors are treated like runtime errors because the interpreter detects them when the program is executed. Finding logic errors is the most challenging.</span></div>
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">التنقيح (Debugging)</span>
+            <span class="en">Debugging</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <ul class="ar"><li><b>أعد إنتاج المشكلة</b> — شغّل البرنامج وشاهد بالضبط ما الذي يحدث</li><li><b>اقرأ رسالة الخطأ</b> — الـ traceback يحدد نوع الخطأ ورقم السطر</li><li><b>حدّد السبب</b> — افحص قيم المتغيرات قرب ذلك السطر، وأضف print() عند الحاجة</li><li><b>صحّح وأعد التشغيل</b> للتأكد أن الخطأ اختفى</li></ul>
+        <ul class="en"><li>Reproduce the problem</li><li>Read the error message (traceback)</li><li>Locate the cause (print values)</li><li>Fix and re-run</li></ul>
+
+    
+
+    
+        <pre class="code">price = 20
+quantity = 3
+total = price * quantity
+print(&#34;Total: $&#34; + total)</pre>
+        <div class="out-box">TypeError: can only concatenate str (not &#34;int&#34;) to str
+
+# الحل:
+print(&#34;Total: $&#34; + str(total))   →  Total: $60</div>
+
+    
+
+        </div>
+    </div>
+    
+
+    <div style="text-align:center; margin-top:22px">
+        <button class="btn gold" id="goQuiz" type="button">
+            <span class="ar">خلصت الدرس — ابدأ الكويز 📝</span>
+            <span class="en">Done reading — start the quiz 📝</span></button>
+    </div>
+</div>
+
+<!-- ============================ QUIZ ============================ -->
+<div id="view-quiz" style="display:none">
+    <div class="quiz-wrap" id="quizBox"></div>
+</div>
+
+</div><div class="view" id="v-ch2">
+    
+<div class="page-head" style="border-inline-start: 6px solid #0891b2">
+    <span class="ch-icon">🔢</span>
+    <div>
+        <small>CHAPTER 2</small>
+        <h1><span class="ar">البرمجة الأساسية</span><span class="en">Elementary Programming</span></h1>
+    </div>
+    <a class="btn ghost" href="#home" data-nav="home" style="margin-inline-start:auto">
+        <span class="ar">رجوع</span><span class="en">Back</span></a>
+</div>
+
+<div class="tabs">
+    <button class="tab active" data-view="lesson">
+        <span class="ar">📖 الدرس</span><span class="en">📖 Lesson</span></button>
+    <button class="tab" data-view="quiz">
+        <span class="ar">📝 كويز الشابتر (12)</span>
+        <span class="en">📝 Chapter quiz (12)</span></button>
+</div>
+
+<!-- ============================ LESSON ============================ -->
+<div id="view-lesson">
+    <div style="margin-bottom:14px; display:flex; gap:9px; flex-wrap:wrap">
+        <button class="btn ghost" id="expandAll" type="button">
+            <span class="ar">فتح الكل</span><span class="en">Expand all</span></button>
+        <button class="btn ghost" id="collapseAll" type="button">
+            <span class="ar">طي الكل</span><span class="en">Collapse all</span></button>
+    </div>
+
+    
+    <div class="section ">
+        <h2>
+            <span class="ar">2.2 كتابة برنامج بسيط والمتغيرات</span>
+            <span class="en">2.2 Writing a Simple Program &amp; Variables</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <pre class="code"># Assign a value to radius
+radius = 20
+
+# Compute area
+area = radius * radius * 3.14159
+
+# Display results
+print(&#34;The area for the circle of radius&#34;, radius, &#34;is&#34;, area)</pre>
+        <div class="out-box">The area for the circle of radius 20 is 1256.636</div>
+
+    
+
+    
+        <ul class="ar"><li><b>المتغير (Variable)</b> اسم يشير إلى قيمة مخزّنة في ذاكرة الحاسب، وقيمته قابلة للتغيير</li><li>اختر أسماء وصفية: radius و area أفضل من x و y</li><li><b>جملة الإسناد (Assignment statement)</b>: variable = value أو variable = expression</li><li>علامة = في بايثون ليست معادلة رياضية: x = 2 * x + 1 تعني احسب الطرف الأيمن ثم اسند الناتج لـ x</li></ul>
+        <ul class="en"><li>A variable is a name that references a value stored in memory</li><li>Choose descriptive names</li><li>Assignment statement: variable = value / expression</li><li>x = 2 * x + 1 is an assignment, not an equation</li></ul>
+
+    
+
+    
+        <div class="warn">⚠️ <span class="ar">المتغير يجب أن يُسند له قيمة قبل استخدامه، وإلا NameError. وبايثون حساس لحالة الأحرف: interestRate ≠ interestrate.</span><span class="en">A variable must be assigned a value before use, otherwise NameError. Python is case-sensitive.</span></div>
+    
+
+    
+        <pre class="code">i = j = k = 1    # يعادل:  k = 1  ثم  j = k  ثم  i = j  (من اليمين لليسار)</pre>
+        
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">2.3 القراءة من لوحة المفاتيح: input و eval</span>
+            <span class="en">2.3 Reading Input from the Console</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <p><span class="ar">دالة input تطلب من المستخدم إدخال قيمة وتُرجعها دائماً كـ <b>نص (string)</b>، حتى لو أدخل رقماً.</span><span class="en">The input function returns the value entered as a string, even if the user types a number.</span></p>
+
+    
+
+    
+        <pre class="code">x = input(&#34;Enter a value: &#34;)     # x نص (string)
+x = eval(input(&#34;Enter x: &#34;))     # x رقم بعد التحويل
+
+eval(&#34;34.5&#34;)          # 34.5   (float)
+eval(&#34;345&#34;)           # 345    (int)
+eval(&#34;3 + 4&#34;)         # 7      يحسب التعبير</pre>
+        
+
+    
+
+    
+        <div class="warn">⚠️ <span class="ar">String + String = دمج النصوص &nbsp;|&nbsp; Number + Number = جمع &nbsp;|&nbsp; String + Number = TypeError</span><span class="en">String + String = concatenation | Number + Number = addition | String + Number = TypeError</span></div>
+    
+
+    
+        <div class="note">💡 <span class="ar">رمز استكمال السطر (\) يُستخدم إذا كانت العبارة طويلة وتريد إكمالها في السطر التالي.</span><span class="en">The line continuation symbol (\) tells Python the statement continues on the next line.</span></div>
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">2.4 المعرّفات (Identifiers)</span>
+            <span class="en">2.4 Identifiers</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <ul class="ar"><li>تتكوّن من حروف وأرقام وشرطة سفلية ( _ )</li><li>يجب أن تبدأ بحرف أو شرطة سفلية — ولا تبدأ برقم</li><li>لا يمكن أن تكون كلمة محجوزة (keyword) مثل if و else و True</li><li>حساسة لحالة الأحرف، ولا يوجد حد لطولها</li></ul>
+        <ul class="en"><li>Letters, digits and underscores</li><li>Must start with a letter or underscore, not a digit</li><li>Cannot be a reserved keyword</li><li>Case sensitive, no length limit</li></ul>
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">2.6 الإسناد المتزامن والتبديل</span>
+            <span class="en">2.6 Simultaneous Assignments</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <pre class="code">x, y, name = 15, 20.5, &#34;Ahmad&#34;
+
+# تبديل قيمتين بسطر واحد
+x, y = y, x
+
+# قراءة عدة مدخلات بجملة واحدة
+n1, n2, n3 = eval(input(&#34;Enter three numbers separated by commas: &#34;))</pre>
+        
+
+    
+
+    
+        <div class="note">💡 <span class="ar">بايثون يحسب كل التعابير على اليمين أولاً ثم يسندها في آنٍ واحد — لذلك التبديل يعمل بدون متغير مؤقت.</span><span class="en">Python evaluates all expressions on the right first, then assigns them simultaneously.</span></div>
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">2.7 الثوابت واصطلاحات التسمية</span>
+            <span class="en">2.7 Named Constants &amp; Naming Conventions</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <p><span class="ar">الثابت المسمّى (Named Constant) معرّف يمثل قيمة دائمة لا تتغير. بايثون ليس فيه صيغة خاصة للثوابت، لذا نستخدم أحرفاً كبيرة للتمييز.</span><span class="en">A named constant represents permanent data that never changes. Python has no special syntax; use all uppercase letters.</span></p>
+
+    
+
+    
+        <pre class="code">PI = 3.14159        # ثابت
+MAX_VALUE = 100     # ثابت من عدة كلمات</pre>
+        
+
+    
+
+    
+        <table class="tbl">
+            <tr><th>النوع</th><th>الاصطلاح</th><th>أمثلة</th></tr>
+            
+            <tr><td>المتغيرات والدوال</td><td>حروف صغيرة + camelCase أو underscore</td><td>radius, computeArea, compute_area, interestRate</td></tr>
+            
+            <tr><td>الثوابت</td><td>كل الحروف كبيرة مع شرطة سفلية</td><td>PI, MAX_VALUE</td></tr>
+            
+        </table>
+
+    
+
+    
+        <div class="note">💡 <span class="ar">فوائد الثوابت: عدم تكرار كتابة القيمة، وتغييرها من مكان واحد، وأسماء وصفية تسهّل القراءة.</span><span class="en">Benefits: no repeated typing, change in one place, descriptive names.</span></div>
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">2.8 الأنواع الرقمية والمعاملات ⭐</span>
+            <span class="en">2.8 Numeric Data Types and Operators</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <p><span class="ar">نوعان: <b>int</b> للأعداد الصحيحة و<b>float</b> للأعداد ذات الكسر. أي رقم فيه فاصلة عشرية يُعد float حتى لو كان كسره صفراً: 1.0 عدد float بينما 1 عدد int.</span><span class="en">Two numeric types: int and float. A number with a decimal point is a float even if the fractional part is 0.</span></p>
+
+    
+
+    
+        <table class="tbl">
+            <tr><th>المعامل</th><th>الاسم</th><th>مثال</th><th>الناتج</th></tr>
+            
+            <tr><td>+</td><td>الجمع</td><td>34 + 1</td><td>35</td></tr>
+            
+            <tr><td>-</td><td>الطرح</td><td>34.0 - 0.1</td><td>33.9</td></tr>
+            
+            <tr><td>*</td><td>الضرب</td><td>300 * 30</td><td>9000</td></tr>
+            
+            <tr><td>/</td><td>القسمة العشرية (float division)</td><td>4 / 2</td><td>2.0</td></tr>
+            
+            <tr><td>//</td><td>القسمة الصحيحة (integer division)</td><td>5 // 2</td><td>2</td></tr>
+            
+            <tr><td>**</td><td>الأُس (exponentiation)</td><td>2 ** 3</td><td>8</td></tr>
+            
+            <tr><td>%</td><td>باقي القسمة (remainder/modulo)</td><td>7 % 3</td><td>1</td></tr>
+            
+        </table>
+
+    
+
+    
+        <pre class="code">4 / 2      # 2.0   دائماً float
+2 / 4      # 0.5
+5 // 2     # 2     يقتطع الكسر
+2 // 4     # 0
+7 % 3      # 1
+3 % 7      # 3
+26 % 8     # 2</pre>
+        
+
+    
+
+    
+        <div class="note">💡 <span class="ar">استخدامات % : العدد الزوجي % 2 = 0 دائماً، والفردي % 2 = 1. وتحويل الثواني: 500 // 60 = 8 دقائق و 500 % 60 = 20 ثانية.</span><span class="en">An even number % 2 is always 0; an odd number % 2 is always 1.</span></div>
+
+    
+
+    
+        <ul class="ar"><li><b>Unary</b> معامل بمعامل واحد مثل -5 ، و<b>Binary</b> بمعاملين مثل 4 - 5</li><li>حسابات الفاصلة العائمة تقريبية: 1.0 - 0.9 تعطي 0.09999999999999998</li><li><b>Overflow</b>: قيمة أكبر من أن تُخزَّن (245.0 ** 1000) &nbsp; | &nbsp; <b>Underflow</b>: قيمة أصغر من أن تُخزَّن فيقرّبها بايثون إلى صفر</li><li>الصيغة العلمية: 1.23456e+2 = 123.456 و 1.23456e-2 = 0.0123456</li></ul>
+        <ul class="en"><li>Unary vs binary operators</li><li>Floating-point calculations are approximated</li><li>Overflow / Underflow</li><li>Scientific notation: 1.23456e2 = 123.456</li></ul>
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">2.9 تقييم التعابير وأسبقية المعاملات ⭐</span>
+            <span class="en">2.9 Evaluating Expressions and Operator Precedence</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <ul class="ar"><li>ما بداخل الأقواس يُحسب أولاً (والأقواس الداخلية قبل الخارجية)</li><li>ثم الأُس <code>**</code></li><li>ثم <code>*</code> و <code>/</code> و <code>//</code> و <code>%</code> — من اليسار إلى اليمين</li><li>وأخيراً <code>+</code> و <code>-</code> — من اليسار إلى اليمين</li></ul>
+        <ul class="en"><li>Parentheses first (inner before outer)</li><li>Then exponentiation **</li><li>Then *, /, //, % from left to right</li><li>Finally + and - from left to right</li></ul>
+
+    
+
+    
+        <pre class="code">3 + 4 * 4 + 5 * (4 + 3) - 1
+= 3 + 4 * 4 + 5 * 7 - 1      # الأقواس
+= 3 + 16 + 5 * 7 - 1         # الضرب
+= 3 + 16 + 35 - 1            # الضرب
+= 54 - 1
+= 53</pre>
+        
+
+    
+
+    
+        <pre class="code">42 / 5                      # 8.4
+42 // 5                     # 8
+42 % 5                      # 2
+45 + 4 * 4 - 2              # 59
+45 + 43 % 5 * (23 * 3 % 2)  # 48
+5 ** 2                      # 25</pre>
+        
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">2.10 معاملات الإسناد المركّبة</span>
+            <span class="en">2.10 Augmented Assignment Operators</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <table class="tbl">
+            <tr><th>المعامل</th><th>مثال</th><th>يعادل</th></tr>
+            
+            <tr><td>+=</td><td>count += 1</td><td>count = count + 1</td></tr>
+            
+            <tr><td>-=</td><td>x -= 3</td><td>x = x - 3</td></tr>
+            
+            <tr><td>*=</td><td>x *= 4</td><td>x = x * 4</td></tr>
+            
+            <tr><td>/=</td><td>x /= 4</td><td>x = x / 4</td></tr>
+            
+            <tr><td>//=</td><td>x //= 4</td><td>x = x // 4</td></tr>
+            
+            <tr><td>%=</td><td>x %= 4</td><td>x = x % 4</td></tr>
+            
+            <tr><td>**=</td><td>x **= 2</td><td>x = x ** 2</td></tr>
+            
+        </table>
+
+    
+
+    
+        <div class="warn">⚠️ <span class="ar">لا توجد مسافة داخل المعامل: اكتب += وليس + = .</span><span class="en">There are no spaces inside augmented assignment operators.</span></div>
+    
+
+    
+        <div class="note">💡 <span class="ar">الإسناد المركّب يُنفَّذ أخيراً بعد تقييم بقية التعبير: x /= 4 + 5.5 * 1.5 تعادل x = x / (4 + 5.5 * 1.5).</span><span class="en">The augmented assignment operator is performed last, after all other operators are evaluated.</span></div>
+
+    
+
+    
+        <pre class="code"># إذا كانت a = 1 وكل سطر مستقل:
+a += 4     # 5
+a -= 4     # -3
+a *= 4     # 4
+a /= 4     # 0.25
+a //= 4    # 0
+a %= 4     # 1</pre>
+        
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">2.11 التحويل بين الأنواع والتقريب ⭐</span>
+            <span class="en">2.11 Type Conversions and Rounding</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <p><span class="ar">إذا اجتمع int مع float في عملية ثنائية، يحوّل بايثون العدد الصحيح تلقائياً إلى float: 3 * 4.5 تعادل 3.0 * 4.5.</span><span class="en">If an integer and a float are involved in a binary operation, Python converts the integer to a float.</span></p>
+
+    
+
+    
+        <pre class="code">int(5.6)       # 5    يقتطع الكسر (truncation) ولا يقرّب
+round(5.6)     # 6    يقرّب لأقرب عدد صحيح
+str(3.4)       # &#39;3.4&#39;  يحوّل الرقم إلى نص
+int(&#34;34&#34;)      # 34
+int(&#34;3.4&#34;)     # خطأ!
+eval(&#34;3 + 4&#34;)  # 7
+eval(&#34;003&#34;)    # خطأ!  بينما int(&#34;003&#34;) = 3</pre>
+        
+
+    
+
+    
+        <div class="note">💡 <span class="ar">الدوال int و round و str <b>لا تغيّر</b> قيمة المتغير نفسه — ترجع قيمة جديدة. لتغييره: value = int(value).</span><span class="en">int, round and str do not change the variable being converted; reset the variable to change it.</span></div>
+
+    
+
+    
+        <table class="tbl">
+            <tr><th></th><th>int(…)</th><th>eval(…)</th></tr>
+            
+            <tr><td>الوظيفة</td><td>تحويل بسيط فقط</td><td>تقييم تعبير كامل</td></tr>
+            
+            <tr><td>نص غير صحيح</td><td>int("3.4") خطأ</td><td>eval("3.4") = 3.4</td></tr>
+            
+            <tr><td>أصفار بادئة</td><td>int("003") = 3</td><td>eval("003") خطأ</td></tr>
+            
+        </table>
+
+    
+
+    
+        <div class="note">💡 <span class="ar">قاعدة round في السلايدات: round(5.5)=6 و round(6.5)=6 و round(-3.5)=-4 — إذا كان الرقم فردياً وبعده .5 يُقرَّب لأعلى، وإذا كان زوجياً يحتاج أكثر من .5.</span><span class="en">round(5.5)=6, round(6.5)=6, round(-3.5)=-4.</span></div>
+
+    
+
+        </div>
+    </div>
+    
+
+    <div style="text-align:center; margin-top:22px">
+        <button class="btn gold" id="goQuiz" type="button">
+            <span class="ar">خلصت الدرس — ابدأ الكويز 📝</span>
+            <span class="en">Done reading — start the quiz 📝</span></button>
+    </div>
+</div>
+
+<!-- ============================ QUIZ ============================ -->
+<div id="view-quiz" style="display:none">
+    <div class="quiz-wrap" id="quizBox"></div>
+</div>
+
+</div><div class="view" id="v-ch3">
+    
+<div class="page-head" style="border-inline-start: 6px solid #7c3aed">
+    <span class="ch-icon">📐</span>
+    <div>
+        <small>CHAPTER 3</small>
+        <h1><span class="ar">الدوال الرياضية والنصوص</span><span class="en">Mathematical Functions and Strings</span></h1>
+    </div>
+    <a class="btn ghost" href="#home" data-nav="home" style="margin-inline-start:auto">
+        <span class="ar">رجوع</span><span class="en">Back</span></a>
+</div>
+
+<div class="tabs">
+    <button class="tab active" data-view="lesson">
+        <span class="ar">📖 الدرس</span><span class="en">📖 Lesson</span></button>
+    <button class="tab" data-view="quiz">
+        <span class="ar">📝 كويز الشابتر (10)</span>
+        <span class="en">📝 Chapter quiz (10)</span></button>
+</div>
+
+<!-- ============================ LESSON ============================ -->
+<div id="view-lesson">
+    <div style="margin-bottom:14px; display:flex; gap:9px; flex-wrap:wrap">
+        <button class="btn ghost" id="expandAll" type="button">
+            <span class="ar">فتح الكل</span><span class="en">Expand all</span></button>
+        <button class="btn ghost" id="collapseAll" type="button">
+            <span class="ar">طي الكل</span><span class="en">Collapse all</span></button>
+    </div>
+
+    
+    <div class="section ">
+        <h2>
+            <span class="ar">3.1 الدوال المدمجة في بايثون</span>
+            <span class="en">3.1 Python Built-in Functions</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <p><span class="ar">الدوال المدمجة متاحة دائماً بدون استيراد أي وحدة: eval و input و print و int، بالإضافة إلى abs و max و min و pow و round.</span><span class="en">Built-in functions are always available without importing any module.</span></p>
+
+    
+
+    
+        <pre class="code">abs(-3)             # 3
+abs(-3.5)           # 3.5
+max(2, 3, 4, 6)     # 6
+min(2, 3, 4)        # 2
+pow(2, 3)           # 8      نفس  2 ** 3
+round(3.51)         # 4
+round(3.4)          # 3
+round(3.1456, 3)    # 3.146  تقريب لثلاث خانات عشرية</pre>
+        
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">وحدة math</span>
+            <span class="en">The math Module</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <pre class="code">import math
+
+math.pi               # 3.141592653589793
+math.e                # 2.718281828459045
+math.sqrt(4.0)        # 2.0
+math.exp(1)           # 2.718281828459045
+math.log(math.e)      # 1.0
+math.ceil(-2.5)       # -2    التقريب لأعلى
+math.floor(-2.5)      # -3    التقريب لأسفل
+math.degrees(1.57)    # 89.95...
+math.radians(90)      # 1.5707963267948966</pre>
+        
+
+    
+
+    
+        <div class="note">💡 <span class="ar">لاستخدام دوال أي وحدة يجب استيرادها أولاً: import module_name</span><span class="en">To use functions in a module you have to import it first.</span></div>
+
+    
+
+    
+        <pre class="code"># Check Point #1 — القيم المطلوب حفظها
+min(2, 2, 1)       # 1
+max(2, 3, 4)       # 4
+abs(-2.5)          # 2.5
+math.ceil(-2.5)    # -2
+math.floor(-2.5)   # -3
+round(3.5)         # 4
+round(3.4)         # 3
+math.ceil(2.5)     # 3
+math.floor(2.5)    # 2
+round(-2.5)        # -2
+round(-2.6)        # -3</pre>
+        
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">3.2 النصوص والأحرف</span>
+            <span class="en">3.2 Strings and Characters</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <ul class="ar"><li>النص (string) سلسلة من الأحرف قد تتضمن نصاً وأرقاماً</li><li>يجب إحاطته بعلامات تنصيص مفردة ' أو مزدوجة " متطابقة</li><li>بايثون <b>ليس فيه نوع بيانات للحرف الواحد</b> — النص ذو الحرف الواحد يمثّل حرفاً</li></ul>
+        <ul class="en"><li>A string is a sequence of characters</li><li>Must be enclosed in matching single or double quotes</li><li>Python has no data type for characters</li></ul>
+
+    
+
+    
+        <pre class="code">letter = &#39;A&#39;                # نفس  &#34;A&#34;
+numChar = &#39;4&#39;
+message = &#34;Good morning&#34;</pre>
+        
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">تسلسلات الهروب (Escape Sequences) ⭐</span>
+            <span class="en">Escape Sequences for Special Characters</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <table class="tbl">
+            <tr><th>التسلسل</th><th>الاسم</th><th>الوظيفة</th></tr>
+            
+            <tr><td>\n</td><td>Newline</td><td>سطر جديد</td></tr>
+            
+            <tr><td>\t</td><td>Tab</td><td>مسافة جدولة</td></tr>
+            
+            <tr><td>\r</td><td>Carriage return</td><td>يرجع المؤشر لأول السطر نفسه</td></tr>
+            
+            <tr><td>\b</td><td>Backspace</td><td>يحذف الحرف السابق</td></tr>
+            
+            <tr><td>\\</td><td>Backslash</td><td>يطبع \</td></tr>
+            
+            <tr><td>\"</td><td>Double quote</td><td>يطبع "</td></tr>
+            
+            <tr><td>\'</td><td>Single quote</td><td>يطبع '</td></tr>
+            
+            <tr><td>\f</td><td>Formfeed</td><td>ينتقل لصفحة جديدة</td></tr>
+            
+        </table>
+
+    
+
+    
+        <pre class="code">print(&#34;He said, \&#34;John&#39;s program is easy to read\&#34;&#34;)
+# He said, &#34;John&#39;s program is easy to read&#34;
+
+print(&#34;ABC\nDEF&#34;)    # ABC ثم سطر جديد ثم DEF
+print(&#34;ABC\tDEF&#34;)    # ABC    DEF
+print(&#34;ABC\rDEF&#34;)    # DEF
+print(&#34;ABC\bDEF&#34;)    # ABDEF
+print(&#34;ABC\\DEF&#34;)    # ABC\DEF</pre>
+        
+
+    
+
+    
+        <div class="note">💡 <span class="ar">الرمزان \ و " معاً يمثلان حرفاً واحداً.</span><span class="en">The symbols \ and " together represent one character.</span></div>
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">الطباعة بدون سطر جديد، و str والدمج</span>
+            <span class="en">Printing Without the Newline, str and Concatenation</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <p><span class="ar">دالة print تطبع سطراً جديداً (\n) تلقائياً في النهاية. لتغيير ذلك استخدم الوسيط end.</span><span class="en">print automatically prints a linefeed; use the end argument to change it.</span></p>
+
+    
+
+    
+        <pre class="code">print(&#34;AAA&#34;, end = &#39; &#39;)
+print(&#34;BBB&#34;, end = &#39;&#39;)
+print(&#34;CCC&#34;, end = &#39;***&#39;)
+print(&#34;DDD&#34;, end = &#39;***&#39;)</pre>
+        <div class="out-box">AAA BBBCCC***DDD***</div>
+
+    
+
+    
+        <pre class="code">s = str(3.4)                       # &#39;3.4&#39;
+message = &#34;Welcome &#34; + &#34;to &#34; + &#34;Python&#34;
+chapterNo = 3
+s = &#34;Chapter &#34; + str(chapterNo)    # &#39;Chapter 3&#39;
+message += &#34; and Python is fun&#34;    # += تعمل مع النصوص أيضاً</pre>
+        
+
+    
+
+    
+        <div class="warn">⚠️ <span class="ar">لدمج رقم مع نص يجب تحويله: "Chapter " + 3 يعطي TypeError، والصحيح "Chapter " + str(3).</span><span class="en">To concatenate a number with a string you must convert it with str().</span></div>
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">3.3 تنسيق الأعداد والنصوص بدالة format ⭐⭐</span>
+            <span class="en">3.3 Formatting Numbers and Strings</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <p><span class="ar">الصيغة: format(item, format-specifier) — تُرجع نصاً منسّقاً. للأعداد العشرية نكتب width.precisionf حيث width العرض الكلي و precision عدد الخانات بعد الفاصلة.</span><span class="en">format(item, format-specifier) returns a formatted string. For floats: width.precisionf</span></p>
+
+    
+
+    
+        <pre class="code">print(format(57.467657, &#34;10.2f&#34;))      # □□□□□57.47
+print(format(57.4, &#34;10.2f&#34;))           # □□□□□57.40
+print(format(57, &#34;10.2f&#34;))             # □□□□□57.00
+print(format(57.467657, &#34;.2f&#34;))        # 57.47   بدون عرض محدد
+
+# □ = مسافة فارغة، والفاصلة العشرية تُحسب خانة</pre>
+        
+
+    
+
+    
+        <ul class="ar"><li>العرض الكلي 10 يشمل الفاصلة العشرية والأرقام بعدها</li><li>إذا كان الرقم أطول من العرض، يزداد العرض تلقائياً: format(12345678.923, "10.2f") يعطي 12345678.92 بعرض 11</li><li>الافتراضي محاذاة لليمين؛ ضع < للمحاذاة لليسار: format(57.467657, "&lt;10.2f")</li><li>الرمز % يضرب العدد في 100 ويضيف علامة النسبة، وتُحسب خانة من العرض</li><li>الرمز d لتنسيق الأعداد الصحيحة، و s لتنسيق النصوص (النص افتراضياً لليسار، و > لليمين)</li></ul>
+        <ul class="en"><li>Total width includes the decimal point</li><li>Width increases automatically if the number is longer</li><li>Default is right justified; < means left justified</li><li>% multiplies by 100 and appends a % sign</li><li>d for integers, s for strings</li></ul>
+
+    
+
+    
+        <pre class="code">print(format(0.53457, &#34;10.2%&#34;))             # □□□□53.46%
+print(format(59832, &#34;10d&#34;))                 # □□□□□59832
+print(format(&#34;Welcome&#34;, &#34;20s&#34;))             # Welcome + مسافات يميناً
+print(format(&#34;Welcome&#34;, &#34;&gt;20s&#34;))            # مسافات يساراً + Welcome
+
+# Check Point #4
+print(format(57.467657, &#34;9.3f&#34;))            # □□□57.468
+print(format(12345678.923, &#34;9.1f&#34;))         # 12345678.9
+print(format(57.4, &#34;.2f&#34;))                  # 57.40</pre>
+        
+
+    
+
+    
+        <div class="note">💡 <span class="ar">دالة format تستخدم round داخلياً مع الأعداد العشرية: format(123.426, "10.2f") تعطي 123.43.</span><span class="en">The format function uses the built-in round function for floating-point numbers.</span></div>
+
+    
+
+        </div>
+    </div>
+    
+
+    <div style="text-align:center; margin-top:22px">
+        <button class="btn gold" id="goQuiz" type="button">
+            <span class="ar">خلصت الدرس — ابدأ الكويز 📝</span>
+            <span class="en">Done reading — start the quiz 📝</span></button>
+    </div>
+</div>
+
+<!-- ============================ QUIZ ============================ -->
+<div id="view-quiz" style="display:none">
+    <div class="quiz-wrap" id="quizBox"></div>
+</div>
+
+</div><div class="view" id="v-ch4">
+    
+<div class="page-head" style="border-inline-start: 6px solid #059669">
+    <span class="ch-icon">🔀</span>
+    <div>
+        <small>CHAPTER 4</small>
+        <h1><span class="ar">الجمل الشرطية (Selections)</span><span class="en">Selections</span></h1>
+    </div>
+    <a class="btn ghost" href="#home" data-nav="home" style="margin-inline-start:auto">
+        <span class="ar">رجوع</span><span class="en">Back</span></a>
+</div>
+
+<div class="tabs">
+    <button class="tab active" data-view="lesson">
+        <span class="ar">📖 الدرس</span><span class="en">📖 Lesson</span></button>
+    <button class="tab" data-view="quiz">
+        <span class="ar">📝 كويز الشابتر (12)</span>
+        <span class="en">📝 Chapter quiz (12)</span></button>
+</div>
+
+<!-- ============================ LESSON ============================ -->
+<div id="view-lesson">
+    <div style="margin-bottom:14px; display:flex; gap:9px; flex-wrap:wrap">
+        <button class="btn ghost" id="expandAll" type="button">
+            <span class="ar">فتح الكل</span><span class="en">Expand all</span></button>
+        <button class="btn ghost" id="collapseAll" type="button">
+            <span class="ar">طي الكل</span><span class="en">Collapse all</span></button>
+    </div>
+
+    
+    <div class="section ">
+        <h2>
+            <span class="ar">4.2 القيم المنطقية والمعاملات العلائقية</span>
+            <span class="en">4.2 Boolean Types, Values, and Expressions</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <p><span class="ar">التعبير المنطقي (Boolean expression) هو تعبير ناتجه True أو False. وهناك ستة معاملات مقارنة (علائقية).</span><span class="en">A Boolean expression evaluates to True or False. There are six comparison (relational) operators.</span></p>
+
+    
+
+    
+        <pre class="code">x = 10 &gt; 20        # False
+y = 10 &lt; 20        # True
+lightsOn = True    # متغير منطقي Boolean variable</pre>
+        
+
+    
+
+    
+        <div class="warn">⚠️ <span class="ar">معامل المساواة علامتان == وليست واحدة؛ العلامة الواحدة = للإسناد. وكتابة 50 = 30 تعطي SyntaxError.</span><span class="en">The equal-to operator is ==, not =. The latter is for assignment.</span></div>
+    
+
+    
+        <pre class="code">int(True)          # 1     داخلياً True = 1 و False = 0
+int(False)         # 0
+int(20 &gt; 50)       # 0
+bool(0)            # False
+bool(15)           # True   أي قيمة غير الصفر
+bool(-20)          # True
+bool(10 + 10 - 20) # False</pre>
+        
+
+    
+
+    
+        <div class="note">💡 <span class="ar">True و False كلمات محجوزة (literals) ولا يمكن استخدامها كمعرّفات.</span><span class="en">True and False are reserved words and cannot be used as identifiers.</span></div>
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">4.3 توليد الأعداد العشوائية</span>
+            <span class="en">4.3 Generating Random Numbers</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <pre class="code">import random
+
+random.randint(a, b)    # عدد صحيح عشوائي بين a و b   شاملاً الطرفين
+random.randrange(a, b)  # عدد صحيح عشوائي بين a و b-1  (يعادل randint(a, b-1))
+random.random()         # عدد عشري r حيث 0 ≤ r &lt; 1
+
+random.randint(0, 9)      # 0 إلى 9
+random.randrange(0, 10)   # نفس السابق تماماً
+random.randint(10, 50)    # 10 إلى 50
+random.randrange(10, 51)  # نفس السابق</pre>
+        
+
+    
+
+    
+        <div class="warn">⚠️ <span class="ar">الفرق بين randint و randrange سؤال اختبار كلاسيكي: randint يشمل b، و randrange لا يشمله.</span><span class="en">randint includes b; randrange excludes it.</span></div>
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">4.4 – 4.7 جمل if بأنواعها</span>
+            <span class="en">4.4 – 4.7 if Statements</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <pre class="code"># أحادية الاتجاه One-way if
+if boolean-expression:
+    statement(s)
+
+# ثنائية الاتجاه Two-way if-else
+if boolean-expression:
+    statement(s)      # عند True
+else:
+    statement(s)      # عند False
+
+# متعددة المسارات Multi-way if-elif-else
+if score &gt;= 90.0:
+    grade = &#39;A&#39;
+elif score &gt;= 80.0:
+    grade = &#39;B&#39;
+elif score &gt;= 70.0:
+    grade = &#39;C&#39;
+elif score &gt;= 60.0:
+    grade = &#39;D&#39;
+else:
+    grade = &#39;F&#39;</pre>
+        
+
+    
+
+    
+        <div class="note">💡 <span class="ar">جملة if-elif-else المتعددة تعادل جمل if المتداخلة (nested if) لكنها أوضح وأسهل قراءة — السلايدات تقول «This is better».</span><span class="en">Multi-way if-elif-else is equivalent to nested if statements but is easier to read.</span></div>
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">4.8 الأخطاء الشائعة في الجمل الشرطية ⭐</span>
+            <span class="en">4.8 Common Errors in Selection Statements</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <p><span class="ar">أغلب الأخطاء سببها <b>المسافة البادئة الخاطئة</b> (incorrect indentation).</span><span class="en">Most common errors in selection statements are caused by incorrect indentation.</span></p>
+
+    
+
+    
+        <pre class="code">radius = -20
+
+# (a) الطباعة خارج كتلة if
+if radius &gt;= 0:
+    area = radius * radius * math.pi
+print(&#34;The area is&#34;, area)
+# NameError: name &#39;area&#39; is not defined
+
+# (b) الطباعة داخل كتلة if  ← الصحيح
+if radius &gt;= 0:
+    area = radius * radius * math.pi
+    print(&#34;The area is&#34;, area)
+# لا يطبع شيئاً لأن الشرط False</pre>
+        
+
+    
+
+    
+        <div class="note">💡 <span class="ar">في الجمل المتداخلة، الـ else تُطابق أقرب if لها على نفس مستوى المسافة البادئة.</span><span class="en">In nested statements, else matches the nearest if at the same indentation level.</span></div>
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">4.11 المعاملات المنطقية ⭐⭐</span>
+            <span class="en">4.11 Logical Operators</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <table class="tbl">
+            <tr><th>المعامل</th><th>الاسم</th><th>الوصف</th></tr>
+            
+            <tr><td>not</td><td>النفي (logical negation)</td><td>يعكس القيمة: not True = False</td></tr>
+            
+            <tr><td>and</td><td>الوصل (logical conjunction)</td><td>True فقط إذا كان الطرفان True</td></tr>
+            
+            <tr><td>or</td><td>الفصل (logical disjunction)</td><td>True إذا كان أحد الطرفين True</td></tr>
+            
+        </table>
+
+    
+
+    
+        <table class="tbl">
+            <tr><th>p1</th><th>p2</th><th>p1 and p2</th><th>p1 or p2</th><th>not p1</th></tr>
+            
+            <tr><td>True</td><td>True</td><td>True</td><td>True</td><td>False</td></tr>
+            
+            <tr><td>True</td><td>False</td><td>False</td><td>True</td><td>False</td></tr>
+            
+            <tr><td>False</td><td>True</td><td>False</td><td>True</td><td>True</td></tr>
+            
+            <tr><td>False</td><td>False</td><td>False</td><td>False</td><td>True</td></tr>
+            
+        </table>
+
+    
+
+    
+        <pre class="code">not (20 &gt; 60)                      # True
+True and False and True            # False
+not (True and False) and True      # True
+True or False and False            # True
+False or not True                  # False
+not True and (False or True)       # False</pre>
+        
+
+    
+
+    
+        <p><span class="ar"><b>قوانين دي مورغان (De Morgan's law):</b></span><span class="en"><b>De Morgan's law:</b></span></p>
+
+    
+
+    
+        <pre class="code">not (condition1 and condition2)  ==  not condition1 or  not condition2
+not (condition1 or  condition2)  ==  not condition1 and not condition2
+
+# مثال: بدل
+not (number == 2 or number == 3)
+# اكتب
+number != 2 and number != 3</pre>
+        
+
+    
+
+    
+        <div class="note">💡 <span class="ar">التقييم المختصر (short-circuit): في and إذا كان الطرف الأول False لا يقيّم الثاني؛ وفي or إذا كان الأول True لا يقيّم الثاني.</span><span class="en">Short-circuit evaluation: and stops at the first False, or stops at the first True.</span></div>
+
+    
+
+    
+        <pre class="code"># تبسيط التعابير
+number &gt;= x and number &lt; y    ==    x &lt;= number &lt; y
+1 &lt;= num &lt;= 100               # num بين 1 و 100
+13 &lt; age &lt; 18                 # age بين 13 و 18
+
+# «أحدهما وليس كلاهما»
+(weight &gt; 50 or height &gt; 160) and not (weight &gt; 50 and height &gt; 160)</pre>
+        
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">4.14 التعبير الشرطي (Conditional Expression)</span>
+            <span class="en">4.14 Conditional Expressions</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <pre class="code"># الصيغة:
+expression1 if boolean-expression else expression2
+
+# بدل:
+if x &gt; 0:
+    y = 1
+else:
+    y = -1
+# اكتب:
+y = 1 if x &gt; 0 else -1
+
+# أمثلة أخرى:
+max = number1 if number1 &gt; number2 else number2
+ticketPrice = 20 if ages &gt;= 16 else 10
+print(number, &#34;is even&#34; if number % 2 == 0 else &#34;is odd&#34;)</pre>
+        
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">مثال: السنة الكبيسة</span>
+            <span class="en">Case Study: Leap Year</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <p><span class="ar">السنة كبيسة إذا كانت تقبل القسمة على 4 ولا تقبل القسمة على 100، أو تقبل القسمة على 400.</span><span class="en">A year is a leap year if it is divisible by 4 but not by 100, or if it is divisible by 400.</span></p>
+
+    
+
+    
+        <pre class="code">year = eval(input(&#34;Enter a year: &#34;))
+
+isLeapYear = (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0)
+
+print(year, &#34;is a leap year?&#34;, isLeapYear)</pre>
+        <div class="out-box">2008 → True      1900 → False      2002 → False</div>
+
+    
+
+        </div>
+    </div>
+    
+
+    <div style="text-align:center; margin-top:22px">
+        <button class="btn gold" id="goQuiz" type="button">
+            <span class="ar">خلصت الدرس — ابدأ الكويز 📝</span>
+            <span class="en">Done reading — start the quiz 📝</span></button>
+    </div>
+</div>
+
+<!-- ============================ QUIZ ============================ -->
+<div id="view-quiz" style="display:none">
+    <div class="quiz-wrap" id="quizBox"></div>
+</div>
+
+</div><div class="view" id="v-ch5">
+    
+<div class="page-head" style="border-inline-start: 6px solid #dc2626">
+    <span class="ch-icon">🔁</span>
+    <div>
+        <small>CHAPTER 5</small>
+        <h1><span class="ar">الحلقات (Loops)</span><span class="en">Loops</span></h1>
+    </div>
+    <a class="btn ghost" href="#home" data-nav="home" style="margin-inline-start:auto">
+        <span class="ar">رجوع</span><span class="en">Back</span></a>
+</div>
+
+<div class="tabs">
+    <button class="tab active" data-view="lesson">
+        <span class="ar">📖 الدرس</span><span class="en">📖 Lesson</span></button>
+    <button class="tab" data-view="quiz">
+        <span class="ar">📝 كويز الشابتر (12)</span>
+        <span class="en">📝 Chapter quiz (12)</span></button>
+</div>
+
+<!-- ============================ LESSON ============================ -->
+<div id="view-lesson">
+    <div style="margin-bottom:14px; display:flex; gap:9px; flex-wrap:wrap">
+        <button class="btn ghost" id="expandAll" type="button">
+            <span class="ar">فتح الكل</span><span class="en">Expand all</span></button>
+        <button class="btn ghost" id="collapseAll" type="button">
+            <span class="ar">طي الكل</span><span class="en">Collapse all</span></button>
+    </div>
+
+    
+    <div class="section ">
+        <h2>
+            <span class="ar">5.1 لماذا الحلقات؟</span>
+            <span class="en">5.1 Motivations</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <p><span class="ar">الحلقة (Loop) بنية تتحكم في التنفيذ المتكرر لمجموعة من العبارات. بدلاً من كتابة print مئة مرة نكتب حلقة.</span><span class="en">A loop is a construct that controls the repeated execution of a block of statements.</span></p>
+
+    
+
+    
+        <table class="tbl">
+            <tr><th>النوع</th><th>الوصف</th></tr>
+            
+            <tr><td>while loop</td><td>حلقة محكومة بشرط (condition-controlled) — تتكرر ما دام الشرط True</td></tr>
+            
+            <tr><td>for loop</td><td>حلقة محكومة بعدّاد (count-controlled) — تتكرر عدداً محدداً من المرات</td></tr>
+            
+        </table>
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">5.2 حلقة while</span>
+            <span class="en">5.2 The while Loop</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <pre class="code">while loop-continuation-condition:
+    # Loop body
+    statement(s)
+
+# مثال
+count = 0
+while count &lt; 100:
+    print(&#34;Programming is fun!&#34;)
+    count = count + 1</pre>
+        
+
+    
+
+    
+        <ul class="ar"><li><b>loop body</b> هو جسم الحلقة الذي يتكرر</li><li>التنفيذ الواحد لجسم الحلقة يسمى <b>iteration</b> (تكرار واحد)</li><li>الشرط يُقيَّم في كل دورة: True ⇐ نفّذ الجسم، False ⇐ أنهِ الحلقة وانتقل للعبارة التالية</li></ul>
+        <ul class="en"><li>The loop body is the repeated part</li><li>One execution of the loop body is called an iteration</li><li>The condition is evaluated at each iteration</li></ul>
+
+    
+
+    
+        <div class="warn">⚠️ <span class="ar">الحلقة اللانهائية (Infinite Loop) تحدث إذا لم يتغير شيء يجعل الشرط False — مثل نسيان count = count + 1.</span><span class="en">An infinite loop occurs when nothing makes the condition become False.</span></div>
+    
+
+    
+        <div class="note">💡 <span class="ar">التحكم بالحلقة: إما بتأكيد المستخدم (continueLoop == 'Y') أو بقيمة حارسة (Sentinel Value) يدخلها المستخدم لإنهاء الحلقة مثل 0.</span><span class="en">Controlling a loop with user confirmation or with a sentinel value.</span></div>
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">5.3 حلقة for ودالة range ⭐⭐</span>
+            <span class="en">5.3 The for Loop and the range Function</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <pre class="code">for var in sequence:
+    # Loop body
+
+for i in range(0, 5):
+    print(i)</pre>
+        <div class="out-box">0
+1
+2
+3
+4</div>
+
+    
+
+    
+        <table class="tbl">
+            <tr><th>الصيغة</th><th>المعنى</th><th>مثال</th><th>التسلسل</th></tr>
+            
+            <tr><td>range(a)</td><td>من 0 إلى a-1</td><td>range(6)</td><td>0, 1, 2, 3, 4, 5</td></tr>
+            
+            <tr><td>range(a, b)</td><td>من a إلى b-1</td><td>range(4, 8)</td><td>4, 5, 6, 7</td></tr>
+            
+            <tr><td>range(a, b, k)</td><td>من a بخطوة k والحد b غير مشمول</td><td>range(3, 9, 2)</td><td>3, 5, 7</td></tr>
+            
+            <tr><td>k سالبة</td><td>العد التنازلي، والأخير أكبر من b</td><td>range(5, 1, -1)</td><td>5, 4, 3, 2</td></tr>
+            
+        </table>
+
+    
+
+    
+        <pre class="code">range(2)           # [0, 1]
+range(2, 3)        # [2]
+range(2, -3)       # []      فارغ
+range(2, -3, -1)   # [2, 1, 0, -1, -2]
+range(2, 2)        # []
+range(1, 2, 2)     # [1]
+range(2, 2, -1)    # []
+range(5, 2, -1)    # [5, 4, 3]</pre>
+        
+
+    
+
+    
+        <div class="warn">⚠️ <span class="ar">أعداد range يجب أن تكون صحيحة: range(6.5) تعطي TypeError: 'float' object cannot be interpreted as an integer.</span><span class="en">The numbers in the range function must be integers.</span></div>
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">5.4 الحلقات المتداخلة</span>
+            <span class="en">5.4 Nested Loops</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <p><span class="ar">الحلقة المتداخلة = حلقة داخل حلقة. الحلقة الداخلية تكمل كل دوراتها في كل دورة واحدة من الحلقة الخارجية.</span><span class="en">A nested loop is a loop inside another loop. The inner loop completes all its iterations for each single iteration of the outer loop.</span></p>
+
+    
+
+    
+        <pre class="code"># جدول الضرب
+for i in range(1, 10):
+    for j in range(1, 10):
+        print(format(i * j, &#34;4d&#34;), end = &#39;&#39;)
+    print()   # سطر جديد بعد كل صف</pre>
+        
+
+    
+
+    
+        <div class="note">💡 <span class="ar">عدد مرات تنفيذ جسم الحلقة الداخلية = عدد دورات الخارجية × عدد دورات الداخلية.</span><span class="en">Total inner iterations = outer count × inner count.</span></div>
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">5.7 الكلمتان break و continue ⭐</span>
+            <span class="en">5.7 Keywords break and continue</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <table class="tbl">
+            <tr><th>الكلمة</th><th>الأثر</th></tr>
+            
+            <tr><td>break</td><td>يخرج من <b>الحلقة كاملة</b> فوراً (breaks out of a loop)</td></tr>
+            
+            <tr><td>continue</td><td>ينهي <b>الدورة الحالية فقط</b> وينتقل للدورة التالية (breaks out of an iteration)</td></tr>
+            
+        </table>
+
+    
+
+    
+        <pre class="code">sum = 0
+number = 0
+
+while number &lt; 20:
+    number += 1
+    sum += number
+    if sum &gt;= 100:
+        break
+
+print(&#34;The number is&#34;, number)
+print(&#34;The sum is&#34;, sum)</pre>
+        <div class="out-box">The number is 14
+The sum is 105
+
+# بدون break لكان الناتج: number = 20 و sum = 210</div>
+
+    
+
+    
+        <div class="note">💡 <span class="ar">فائدتهما تبسيط الكود في بعض الحالات، لكن الإفراط في استخدامهما يجعل البرنامج صعب القراءة والتنقيح.</span><span class="en">They can simplify programming, but overuse makes programs difficult to read and debug.</span></div>
+
+    
+
+        </div>
+    </div>
+    
+
+    <div style="text-align:center; margin-top:22px">
+        <button class="btn gold" id="goQuiz" type="button">
+            <span class="ar">خلصت الدرس — ابدأ الكويز 📝</span>
+            <span class="en">Done reading — start the quiz 📝</span></button>
+    </div>
+</div>
+
+<!-- ============================ QUIZ ============================ -->
+<div id="view-quiz" style="display:none">
+    <div class="quiz-wrap" id="quizBox"></div>
+</div>
+
+</div><div class="view" id="v-ch6">
+    
+<div class="page-head" style="border-inline-start: 6px solid #ea580c">
+    <span class="ch-icon">🧱</span>
+    <div>
+        <small>CHAPTER 6</small>
+        <h1><span class="ar">الدوال (Functions)</span><span class="en">Functions</span></h1>
+    </div>
+    <a class="btn ghost" href="#home" data-nav="home" style="margin-inline-start:auto">
+        <span class="ar">رجوع</span><span class="en">Back</span></a>
+</div>
+
+<div class="tabs">
+    <button class="tab active" data-view="lesson">
+        <span class="ar">📖 الدرس</span><span class="en">📖 Lesson</span></button>
+    <button class="tab" data-view="quiz">
+        <span class="ar">📝 كويز الشابتر (10)</span>
+        <span class="en">📝 Chapter quiz (10)</span></button>
+</div>
+
+<!-- ============================ LESSON ============================ -->
+<div id="view-lesson">
+    <div style="margin-bottom:14px; display:flex; gap:9px; flex-wrap:wrap">
+        <button class="btn ghost" id="expandAll" type="button">
+            <span class="ar">فتح الكل</span><span class="en">Expand all</span></button>
+        <button class="btn ghost" id="collapseAll" type="button">
+            <span class="ar">طي الكل</span><span class="en">Collapse all</span></button>
+    </div>
+
+    
+    <div class="section ">
+        <h2>
+            <span class="ar">6.1 لماذا الدوال؟</span>
+            <span class="en">6.1 Motivations</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <p><span class="ar">الدالة (Function) مجموعة من العبارات مجمّعة معاً لأداء عملية. بدل تكرار نفس الكود ثلاث مرات لثلاث مجموعات أرقام، نكتبه مرة واحدة ونعيد استخدامه.</span><span class="en">A function is a collection of statements grouped together to perform an operation.</span></p>
+
+    
+
+    
+        <pre class="code">def sum(i1, i2):
+    result = 0
+    for i in range(i1, i2 + 1):
+        result += i
+    return result
+
+def main():
+    print(&#34;Sum from 1 to 10 is&#34;, sum(1, 10))
+    print(&#34;Sum from 20 to 37 is&#34;, sum(20, 37))
+    print(&#34;Sum from 35 to 49 is&#34;, sum(35, 49))
+
+main()   # استدعاء الدالة الرئيسية</pre>
+        <div class="out-box">Sum from 1 to 10 is 55
+Sum from 20 to 37 is 513
+Sum from 35 to 49 is 630</div>
+
+    
+
+    
+        <div class="note">💡 <span class="ar">فوائد الدوال (Check Point #1): إعادة استخدام الكود (Reuse)، تقليل التعقيد (Reduce complexity)، وسهولة الصيانة (Easy to maintain).</span><span class="en">Benefits: reuse code, reduce complexity, easy to maintain.</span></div>
+
+    
+
+    
+        <p><span class="ar">أنت تستخدم دوالاً جاهزة من مكتبة بايثون منذ البداية: print و eval و random.randint.</span><span class="en">You have already used predefined functions: print, eval, random.randint.</span></p>
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">6.2 تشريح الدالة ⭐⭐</span>
+            <span class="en">6.2 Anatomy of a Function</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <pre class="code">def max(num1, num2):          ← Function Header
+    if num1 &gt; num2:
+        result = num1          ← Function Body
+    else:
+        result = num2
+    return result              ← Return Value
+
+z = max(x, y)                 ← Invoke (استدعاء)، و x و y هي Actual Parameters</pre>
+        
+
+    
+
+    
+        <table class="tbl">
+            <tr><th>المصطلح</th><th>المعنى</th></tr>
+            
+            <tr><td>Function Header</td><td>يبدأ بالكلمة المفتاحية def ثم اسم الدالة والمعاملات وينتهي بنقطتين :</td></tr>
+            
+            <tr><td>Function Name</td><td>الاسم الذي يُستخدم لاستدعاء الدالة</td></tr>
+            
+            <tr><td>Formal Parameters</td><td>المتغيرات المكتوبة في ترويسة الدالة (num1, num2) — اختيارية وقد لا توجد</td></tr>
+            
+            <tr><td>Actual Parameters (Arguments)</td><td>القيم التي تُمرَّر عند الاستدعاء</td></tr>
+            
+            <tr><td>Function Body</td><td>مجموعة العبارات التي تحدد ما تفعله الدالة</td></tr>
+            
+            <tr><td>Return Value</td><td>القيمة المرجعة بالكلمة return</td></tr>
+            
+        </table>
+
+    
+
+    
+        <div class="warn">⚠️ <span class="ar">تعريف الدالة لا ينفّذها! الدالة تُنفَّذ فقط عند استدعائها (called / invoked). والدالة تنتهي فوراً عند تنفيذ return.</span><span class="en">A function definition does not cause the function to execute. The function terminates when a return statement is executed.</span></div>
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">6.3 استدعاء الدالة وتحكم البرنامج</span>
+            <span class="en">6.3 Calling a Function and Program Control</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <ul class="ar"><li>البرنامج الذي يستدعي الدالة يسمى <b>caller</b></li><li>عند الاستدعاء ينتقل التحكم (program control) إلى الدالة</li><li>ويرجع التحكم إلى المستدعي عند تنفيذ return أو عند انتهاء الدالة</li><li>إذا كانت الدالة تُرجع قيمة فالاستدعاء يُعامل كقيمة: larger = max(3, 4)</li><li>وإذا كانت لا تُرجع قيمة فالاستدعاء يجب أن يكون عبارة مستقلة: print("...")</li></ul>
+        <ul class="en"><li>The program that calls the function is the caller</li><li>Control transfers to the function and returns to the caller</li><li>A value-returning call is treated as a value</li><li>A non-value-returning call must be a statement</li></ul>
+
+    
+
+    
+        <div class="note">💡 <span class="ar">يمكن استدعاء دالة تُرجع قيمة كعبارة مستقلة مثل max(3, 4) لكن القيمة المرجعة تُتجاهَل — نادر لكنه مسموح.</span><span class="en">A value-returning function can also be invoked as a statement; the return value is then ignored.</span></div>
+
+    
+
+    
+        <div class="note">💡 <span class="ar">ترتيب تعريف الدوال في الملف لا يهم، المهم أن تكون الدالة موجودة في الذاكرة وقت استدعائها.</span><span class="en">Functions can be defined in any order as long as the function is in memory when it is called.</span></div>
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">سجل التفعيل ومكدّس الاستدعاء</span>
+            <span class="en">Activation Record and Call Stack</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <ul class="ar"><li>كل مرة تُستدعى فيها دالة يُنشئ النظام <b>Activation Record</b> يخزّن معاملاتها ومتغيراتها</li><li>يوضع هذا السجل في منطقة من الذاكرة تسمى <b>Call Stack</b> (مكدّس الاستدعاء)</li><li>المكدّس يعمل بنظام <b>LIFO</b> — آخر ما يدخل أول ما يخرج</li><li>عند انتهاء الدالة يُزال سجلها من المكدّس</li></ul>
+        <ul class="en"><li>Each call creates an activation record storing parameters and variables</li><li>Records are placed in the call stack</li><li>The call stack is last-in, first-out</li><li>The record is released when the function finishes</li></ul>
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">6.4 الدوال ذات القيمة المرجعة وبدونها، وقيمة None ⭐</span>
+            <span class="en">6.4 Functions with/without Return Values, and None</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <pre class="code"># دالة بدون قيمة مرجعة — void / None function
+def printGrade(score):
+    if score &gt;= 90.0:
+        print(&#39;A&#39;)
+    elif score &gt;= 80.0:
+        print(&#39;B&#39;)
+    else:
+        print(&#39;F&#39;)
+
+# دالة بقيمة مرجعة — value-returning function
+def getGrade(score):
+    if score &gt;= 90.0:
+        return &#39;A&#39;
+    elif score &gt;= 80.0:
+        return &#39;B&#39;
+    else:
+        return &#39;F&#39;
+
+printGrade(score)                   # تُستدعى كعبارة
+print(&#34;The grade is&#34;, getGrade(score))   # تُستدعى كقيمة</pre>
+        
+
+    
+
+    
+        <p><span class="ar">تقنياً كل دالة في بايثون تُرجع قيمة: إذا لم تستخدم return فإنها تُرجع <b>None</b> تلقائياً، ولهذا تسمى None function.</span><span class="en">Technically every function returns a value. Without return it returns the special value None.</span></p>
+
+    
+
+    
+        <pre class="code">def sum(number1, number2):
+    total = number1 + number2      # ما فيه return !
+
+print(sum(1, 2))</pre>
+        <div class="out-box">None</div>
+
+    
+
+    
+        <div class="note">💡 <span class="ar">يمكن استخدام return وحدها (أو return None) داخل دالة void لإنهائها مبكراً وإرجاع التحكم للمستدعي.</span><span class="en">A bare return (or return None) can terminate a void function early.</span></div>
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">أمثلة من Check Points (مهمة للاختبار)</span>
+            <span class="en">Selected Check Points</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <pre class="code"># Check Point #7 — الناتج None لأن الدالة ما فيها return
+def main():
+    print(min(5, 6))
+
+def min(n1, n2):
+    smallest = n1
+    if n2 &lt; smallest:
+        smallest = n2
+
+main()</pre>
+        <div class="out-box">None</div>
+
+    
+
+    
+        <pre class="code"># Check Point #9
+def printHi(name):
+    message = &#34;Hi &#34; + name        # لا تطبع شيئاً!
+
+def printHello(name):
+    message = &#34;Hello &#34; + name
+    print(message)
+
+def getHello(name):
+    return &#34;Hello &#34; + name
+
+printHi(&#34;Omar&#34;)
+getHello(&#34;Ali&#34;)                   # القيمة المرجعة تُتجاهل
+printHello(&#34;Ahmad&#34;)
+print(&#34;#&#34;, getHello(&#34;Jamal&#34;), &#34;#&#34;)</pre>
+        <div class="out-box">Hello Ahmad
+# Hello Jamal #</div>
+
+    
+
+    
+        <pre class="code"># Check Point #10 — الكود بعد return لا يُنفَّذ
+def A():
+    return 1
+    print(&#34;A&#34;)      # لن يُنفَّذ أبداً
+    return 2
+
+def B():
+    print(&#34;B&#34;)
+    if not True:
+        return 10
+    else:
+        return 3
+    return 5
+
+r = A()      # 1
+r += B()     # 1 + 3
+print(r)</pre>
+        <div class="out-box">B
+4</div>
+
+    
+
+    
+        <pre class="code"># Check Point #2 — تبسيط max بتعبير شرطي
+def max(num1, num2):
+    return num1 if num1 &gt; num2 else num2</pre>
+        
+
+    
+
+        </div>
+    </div>
+    
+
+    <div style="text-align:center; margin-top:22px">
+        <button class="btn gold" id="goQuiz" type="button">
+            <span class="ar">خلصت الدرس — ابدأ الكويز 📝</span>
+            <span class="en">Done reading — start the quiz 📝</span></button>
+    </div>
+</div>
+
+<!-- ============================ QUIZ ============================ -->
+<div id="view-quiz" style="display:none">
+    <div class="quiz-wrap" id="quizBox"></div>
+</div>
+
+</div><div class="view" id="v-ch7">
+    
+<div class="page-head" style="border-inline-start: 6px solid #6366f1">
+    <span class="ch-icon">🤖</span>
+    <div>
+        <small>CHAPTER 7</small>
+        <h1><span class="ar">البرمجة بمساعدة الذكاء الاصطناعي</span><span class="en">AI-Assisted Problem Solving and Programming</span></h1>
+    </div>
+    <a class="btn ghost" href="#home" data-nav="home" style="margin-inline-start:auto">
+        <span class="ar">رجوع</span><span class="en">Back</span></a>
+</div>
+
+<div class="tabs">
+    <button class="tab active" data-view="lesson">
+        <span class="ar">📖 الدرس</span><span class="en">📖 Lesson</span></button>
+    <button class="tab" data-view="quiz">
+        <span class="ar">📝 كويز الشابتر (8)</span>
+        <span class="en">📝 Chapter quiz (8)</span></button>
+</div>
+
+<!-- ============================ LESSON ============================ -->
+<div id="view-lesson">
+    <div style="margin-bottom:14px; display:flex; gap:9px; flex-wrap:wrap">
+        <button class="btn ghost" id="expandAll" type="button">
+            <span class="ar">فتح الكل</span><span class="en">Expand all</span></button>
+        <button class="btn ghost" id="collapseAll" type="button">
+            <span class="ar">طي الكل</span><span class="en">Collapse all</span></button>
+    </div>
+
+    
+    <div class="section ">
+        <h2>
+            <span class="ar">7.1 مقدمة في الذكاء الاصطناعي التوليدي</span>
+            <span class="en">7.1 Introduction to Generative AI</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <p><span class="ar"><b>Generative AI</b>: نوع من الذكاء الاصطناعي يستطيع إنشاء محتوى جديد بناءً على أنماط تعلّمها من كميات كبيرة من البيانات. المحتوى قد يكون نصاً (بما فيه الكود) أو صورة أو موسيقى أو فيديو.</span><span class="en">Generative AI can create new content based on patterns learned from large amounts of data: text (including code), images, music, video.</span></p>
+
+    
+
+    
+        <ul class="ar"><li>تنتج أشياء <b>تشبه</b> ما دُرّبت عليه</li><li><b>لا تفكّر ولا تستنتج</b> مثل البشر</li><li><b>لا تفهم</b> المحتوى الذي تنتجه</li></ul>
+        <ul class="en"><li>They produce things like what they were trained on</li><li>They do not think or reason like humans</li><li>They do not understand the content they generate</li></ul>
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">البرمجة بمساعدة الذكاء الاصطناعي</span>
+            <span class="en">AI-Assisted Programming</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <p><span class="ar"><b>AI-Assisted Programming</b>: استخدام أدوات الذكاء الاصطناعي للمساعدة في كتابة ومراجعة وشرح وتحسين الكود، مع بقاء <b>المبرمج مسؤولاً عن النتيجة النهائية</b>.</span><span class="en">The practice of using AI tools to help write, review, explain and improve code while the programmer remains responsible for the final result.</span></p>
+
+    
+
+    
+        <pre class="code">Programmer → Prompt → AI Assistant → Review → Final Code
+                           ↑__________ Improve __________|</pre>
+        
+
+    
+
+    
+        <ul class="ar"><li>GitHub Copilot — المستخدم في هذا المقرر</li><li>Gemini Code Assist</li><li>Amazon Q Developer</li></ul>
+        <ul class="en"><li>GitHub Copilot</li><li>Gemini Code Assist</li><li>Amazon Q Developer</li></ul>
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">حدود ومشاكل الذكاء الاصطناعي التوليدي ⭐</span>
+            <span class="en">Limitations and Problems</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <table class="tbl">
+            <tr><th>المشكلة</th><th>الشرح</th></tr>
+            
+            <tr><td>Correctness</td><td>قد ينتج محتوى غير صحيح أو مضلِّل</td></tr>
+            
+            <tr><td>Bias</td><td>قد ينتج محتوى متحيّزاً بسبب تحيّز بيانات التدريب</td></tr>
+            
+            <tr><td>Easy to Confuse</td><td>يمكن تضليله بأوامر (prompts) خاطئة أو غامضة</td></tr>
+            
+        </table>
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">الاستخدام المسؤول والأخلاقي</span>
+            <span class="en">Responsible and Ethical Use</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <ul class="ar"><li><b>الملكية الفكرية</b>: قد تُنتهك حقوق النشر أو العلامات التجارية — يُعد نوعاً من السرقة ويضر بمصادر رزق المبدعين</li><li><b>البيئة</b>: تدريب النماذج يحتاج موارد حوسبة ضخمة وبصمة كربونية كبيرة</li><li><b>التمثيل غير الأمين</b>: كتقديم متقدّم للوظيفة أعمالاً أو إجابات مولّدة على أنها من إنتاجه</li><li><b>البحث العلمي</b>: إدخال محتوى مولّد في الأبحاث يُدخل الهلوسات والأخطاء في السجل العلمي</li></ul>
+        <ul class="en"><li>Intellectual property infringement</li><li>Large carbon footprint from training</li><li>Dishonest representation of abilities</li><li>Hallucinations entering the scientific record</li></ul>
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">أمن البيانات ⭐</span>
+            <span class="en">Data Security</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <p><span class="ar">بعض أدوات الذكاء الاصطناعي تخزّن الأوامر (prompts) التي ترسلها وقد تتدرب عليها لاحقاً، مما يعني أنها محفوظة على خوادم مزوّد الخدمة وقد تظهر في إجابات لمستخدمين آخرين.</span><span class="en">Some tools may store your prompts and may later be trained on them, so they are stored on the provider's servers.</span></p>
+
+    
+
+    
+        <div class="warn">⚠️ <span class="ar">احذر من إدخال: البيانات الشخصية (Personal data)، بيانات المرضى (Patient data)، البيانات السرية (Confidential data).</span><span class="en">Be wary of providing personal data, patient data, or confidential data.</span></div>
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">7.2 البرمجة باستخدام GitHub Copilot</span>
+            <span class="en">7.2 Programming with GitHub Copilot</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <p><span class="ar"><b>GitHub Copilot</b> أداة من GitHub تستطيع استخدام عدة نماذج لغوية كبيرة. تحتاج حساب GitHub وتفعيل Copilot، وللطلاب نسخة Pro مجانية عبر GitHub Education (قد تستغرق حتى 10 أيام).</span><span class="en">GitHub Copilot is a tool produced by GitHub which can use a number of different large language models.</span></p>
+
+    
+
+    
+        <ul class="ar"><li>افتح Settings أو Preferences في PyCharm</li><li>افتح Plugins</li><li>ابحث عن GitHub Copilot</li><li>ثبّت الإضافة</li><li>أعد تشغيل PyCharm</li><li>سجّل الدخول إلى GitHub</li><li>تأكد أن Copilot نشط (Status: Ready)</li></ul>
+        <ul class="en"><li>Open Settings / Preferences</li><li>Open Plugins</li><li>Search for GitHub Copilot</li><li>Install the plugin</li><li>Restart PyCharm</li><li>Sign in to GitHub</li><li>Confirm Copilot is active</li></ul>
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">فهم الكود الموجود وتعديله</span>
+            <span class="en">Examining and Editing Existing Code</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <p><span class="ar">تفيد الأداة في فهم كود استلمته من شخص آخر أو من الإنترنت أو ولّدته الأداة نفسها. الطريقة: ظلّل الكود ثم اطلب شرحه في محادثة Copilot.</span><span class="en">Highlight the code, then write a message in the Copilot chat asking it to explain the code.</span></p>
+
+    
+
+    
+        <ul class="ar"><li>ما المشكلة التي يحلها هذا الكود؟</li><li>ماذا يفعل هذا السطر؟ وماذا تفعل هذه الدالة؟</li><li>ما المعلومات التي يحملها هذا المتغير؟</li><li>كيف أحسّن هذا الكود؟ كيف أجعله أسهل قراءة؟</li></ul>
+        <ul class="en"><li>What problem does the code solve?</li><li>What does this line / function do?</li><li>What information does this variable hold?</li><li>How can I improve this code?</li></ul>
+
+    
+
+    
+        <div class="note">💡 <span class="ar">مساعدات البرمجة <b>لا تغني عن الدراسة والتمرين</b>، لكنها أدوات مساعدة لشرح المفاهيم بطريقة أخرى وتقديم أمثلة للدراسة.</span><span class="en">Coding assistants cannot replace studying and practicing programming.</span></div>
+
+    
+
+        </div>
+    </div>
+    
+    <div class="section closed">
+        <h2>
+            <span class="ar">تمرين: تصحيح دالة calculate_sum ⭐</span>
+            <span class="en">Exercise: Editing Existing Code</span>
+        </h2>
+        <div class="section-body">
+            
+    
+        <pre class="code"># الكود الخاطئ — المطلوب جمع الأعداد من 1 إلى n
+def calculate_sum(n)
+    total = 0
+    for i in range(1, n):
+        total = total + i
+    return total
+
+# للقيمة n = 5 النتيجة المتوقعة 15</pre>
+        
+
+    
+
+    
+        <table class="tbl">
+            <tr><th>الخطأ</th><th>النوع</th><th>الإصلاح</th></tr>
+            
+            <tr><td>نسيان النقطتين بعد def calculate_sum(n)</td><td>Syntax Error</td><td>إضافة :</td></tr>
+            
+            <tr><td>range(1, n) لا تشمل n فالناتج 10 بدل 15</td><td>Logic Error</td><td>استخدام range(1, n + 1)</td></tr>
+            
+        </table>
+
+    
+
+    
+        <pre class="code"># الكود بعد التصحيح
+def calculate_sum(n):
+    # Start the total at zero
+    total = 0
+    # Add all numbers from 1 to n
+    for i in range(1, n + 1):
+        total = total + i
+    # Return the calculated total
+    return total
+
+print(calculate_sum(5))</pre>
+        <div class="out-box">15
+
+i:     1 → 2 → 3 → 4 → 5
+total: 1 → 3 → 6 → 10 → 15</div>
+
+    
+
+    
+        <div class="warn">⚠️ <span class="ar">راجع دائماً التعديل المقترح قبل قبوله — الأداة لا تعرف تلقائياً ما الذي يُفترض أن يفعله برنامجك.</span><span class="en">Review suggested changes before accepting them. The tool does not automatically know what the program is supposed to do.</span></div>
+    
+
+        </div>
+    </div>
+    
+
+    <div style="text-align:center; margin-top:22px">
+        <button class="btn gold" id="goQuiz" type="button">
+            <span class="ar">خلصت الدرس — ابدأ الكويز 📝</span>
+            <span class="en">Done reading — start the quiz 📝</span></button>
+    </div>
+</div>
+
+<!-- ============================ QUIZ ============================ -->
+<div id="view-quiz" style="display:none">
+    <div class="quiz-wrap" id="quizBox"></div>
+</div>
+
+</div>
+
+<!-- ================= EXAM ================= -->
+<div class="view" id="v-exam">
+  <div class="page-head" style="border-inline-start:6px solid #f2b705">
+    <span class="ch-icon">🎯</span>
+    <div><small>FULL EXAM</small>
+      <h1><span class="ar">الاختبار الشامل</span><span class="en">Full Exam</span></h1></div>
+  </div>
+  <div class="quiz-wrap" id="examBox">
+    <div id="setup">
+      <p><span class="ar">أسئلة عشوائية من بنك فيه 76 سؤالاً، بنفس نظام كويزات المقرر.</span>
+         <span class="en">Random questions from a bank of 76.</span></p>
+      <h3 style="color:#0f2d5c;margin-bottom:8px"><span class="ar">الشباتر المشمولة</span><span class="en">Chapters</span></h3>
+      <div class="chips" id="chips"></div>
+      <h3 style="color:#0f2d5c;margin:16px 0 8px"><span class="ar">عدد الأسئلة</span><span class="en">Questions</span></h3>
+      <div class="chips" id="counts">
+        <button class="chip" type="button" data-n="10">10</button>
+        <button class="chip on" type="button" data-n="25">25</button>
+        <button class="chip" type="button" data-n="40">40</button>
+        <button class="chip" type="button" data-n="999"><span class="ar">الكل</span><span class="en">All</span></button>
+      </div>
+      <div style="margin-top:22px">
+        <button class="btn gold" id="startExam" type="button"><span class="ar">ابدأ الاختبار</span><span class="en">Start</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= LAB ================= -->
+<div class="view" id="v-lab">
+  <div class="page-head" style="border-inline-start:6px solid #7c3aed">
+    <span class="ch-icon">🧪</span>
+    <div><small>INTERACTIVE LAB</small>
+      <h1><span class="ar">المختبر التفاعلي</span><span class="en">Interactive Lab</span></h1></div>
+  </div>
+
+  <div class="lab-card">
+    <h3><span class="ar">① المعاملات الحسابية</span><span class="en">① Arithmetic operators</span></h3>
+    <div class="hint"><span class="ar">جرّب الفرق بين / و // و % — السؤال الكلاسيكي في الاختبار.</span>
+      <span class="en">Compare /, // and %.</span></div>
+    <div class="lab-row">
+      <input class="fld" id="opA" type="number" value="42" style="width:95px">
+      <select class="fld" id="opSign">
+        <option>+</option><option>-</option><option>*</option><option>/</option>
+        <option selected>//</option><option>%</option><option>**</option>
+      </select>
+      <input class="fld" id="opB" type="number" value="5" style="width:95px">
+      <button class="btn" id="opRun" type="button"><span class="ar">احسب</span><span class="en">Run</span></button>
+    </div>
+    <div class="lab-out" id="opOut">—</div>
+  </div>
+
+  <div class="lab-card">
+    <h3><span class="ar">② دالة format</span><span class="en">② The format function</span></h3>
+    <div class="hint"><span class="ar">العرض الكلي يشمل الفاصلة العشرية. الرمز ␣ يمثل مسافة.</span>
+      <span class="en">Total width includes the decimal point. ␣ marks a space.</span></div>
+    <div class="lab-row">
+      <span>format(</span>
+      <input class="fld" id="fmtVal" value="12.6722" style="width:120px">
+      <span>, "</span>
+      <input class="fld" id="fmtSpec" value="8.3f" style="width:90px">
+      <span>")</span>
+      <button class="btn" id="fmtRun" type="button"><span class="ar">نسّق</span><span class="en">Format</span></button>
+    </div>
+    <div class="lab-out" id="fmtOut">—</div>
+  </div>
+
+  <div class="lab-card">
+    <h3><span class="ar">③ دالة range</span><span class="en">③ The range function</span></h3>
+    <div class="hint"><span class="ar">الحد الأعلى غير مشمول أبداً. جرّب خطوة سالبة.</span>
+      <span class="en">The stop value is never included.</span></div>
+    <div class="lab-row">
+      <span>range(</span>
+      <input class="fld" id="rgA" type="number" value="3" style="width:80px"><span>,</span>
+      <input class="fld" id="rgB" type="number" value="9" style="width:80px"><span>,</span>
+      <input class="fld" id="rgK" type="number" value="2" style="width:80px"><span>)</span>
+      <button class="btn" id="rgRun" type="button"><span class="ar">ولّد</span><span class="en">Generate</span></button>
+    </div>
+    <div class="lab-out" id="rgOut">—</div>
+  </div>
+
+  <div class="lab-card">
+    <h3><span class="ar">④ التعابير المنطقية</span><span class="en">④ Boolean expressions</span></h3>
+    <div class="hint"><span class="ar">استخدم and / or / not والمقارنات.</span>
+      <span class="en">Use and / or / not with comparisons.</span></div>
+    <div class="lab-row">
+      <input class="fld grow" id="boolExpr" value="not (True and False) and 20 > 10">
+      <button class="btn" id="boolRun" type="button"><span class="ar">قيّم</span><span class="en">Evaluate</span></button>
+    </div>
+    <div class="lab-out" id="boolOut">—</div>
+  </div>
+
+  <div class="lab-card">
+    <h3><span class="ar">⑤ تتبّع حلقة while</span><span class="en">⑤ Trace a while loop</span></h3>
+    <pre class="code">count = 0
+while count &lt; N:
+    print("Programming is fun!")
+    count = count + 1</pre>
+    <div class="lab-row">
+      <span>N =</span>
+      <input class="fld" id="whN" type="number" value="3" min="1" max="12" style="width:80px">
+      <button class="btn" id="whRun" type="button"><span class="ar">تتبّع</span><span class="en">Trace</span></button>
+    </div>
+    <div class="lab-out" id="whOut">—</div>
+  </div>
+
+  <div class="note" style="margin-top:4px">
+    <span class="ar">💡 منفّذ تعابير بايثون الحر متوفّر في نسخة البايثون على جهازك (مجلد CPIT110).</span>
+    <span class="en">💡 The free Python expression runner is available in the Python version on your PC.</span>
+  </div>
+</div>
+
+</main>
+
+<footer class="ft">
+  <span class="ar">CPIT 110 — حل المشكلات والبرمجة</span>
+  <span class="en">CPIT 110 — Problem Solving and Programming</span>
+</footer>
+
+<script>
+const ALL_QUESTIONS = [{"id": "c1q1", "chapter": 1, "q_en": "__________ reads one statement from the source code, translates it to machine code, and then executes it right away.", "q_ar": "________ يقرأ عبارة واحدة من التعليمات البرمجية ثم يترجمها إلى لغة الآلة وينفّذها فوراً.", "options": [{"id": "a", "text": "Interpreter"}, {"id": "b", "text": "Compiler"}, {"id": "c", "text": "CPU"}, {"id": "d", "text": "Input Device"}], "answer": "a", "explain": "المفسّر (Interpreter) يعالج عبارة واحدة في كل مرة. أما الـ Compiler فيترجم الكود المصدري كاملاً إلى ملف machine code ثم يُنفَّذ."}, {"id": "c1q2", "chapter": 1, "q_en": "__________ translates the entire source code into a machine-code file, and the file is then executed.", "q_ar": "________ يترجم الكود المصدري بالكامل إلى ملف بلغة الآلة، ثم يتم تنفيذ الملف.", "options": [{"id": "a", "text": "Compiler"}, {"id": "b", "text": "Interpreter"}, {"id": "c", "text": "Memory"}, {"id": "d", "text": "Assembly Language Editor"}], "answer": "a", "explain": "هذا تعريف المترجم (Compiler). ركّز على كلمة entire مقابل one statement."}, {"id": "c1q3", "chapter": 1, "q_en": "A program runs successfully without crashing, but it prints an incorrect result. What kind of error is this?", "q_ar": "برنامج يعمل بنجاح دون توقف، لكنه يعرض نتيجة خاطئة. ما نوع هذا الخطأ؟", "options": [{"id": "a", "text": "Logic error"}, {"id": "b", "text": "Syntax error"}, {"id": "c", "text": "Runtime error"}, {"id": "d", "text": "Indentation error reported by the interpreter"}], "answer": "a", "explain": "الـ Logic Error لا يوقف البرنامج لكنه ينتج مخرجات غير صحيحة، وهو أصعب الأنواع في الاكتشاف."}, {"id": "c1q4", "chapter": 1, "q_en": "If you forget to put a closing quotation mark on a string, what kind of error will be raised?", "q_ar": "إذا نسيت وضع علامة تنصيص الإغلاق لنص (string)، فما نوع الخطأ الذي سيحدث؟", "options": [{"id": "a", "text": "Syntax error"}, {"id": "b", "text": "Logic error"}, {"id": "c", "text": "Runtime error caused by a wrong user input"}, {"id": "d", "text": "No error at all"}], "answer": "a", "explain": "نسيان علامة ترقيم ضرورية خطأ في بناء الكود (code construction) أي Syntax Error. (Check Point #3)"}, {"id": "c1q5", "chapter": 1, "q_en": "Your program needs to read data from a file, but the file does not exist. What kind of error is this?", "q_ar": "برنامجك يحتاج قراءة بيانات من ملف، لكن الملف غير موجود. ما نوع هذا الخطأ؟", "options": [{"id": "a", "text": "Runtime error"}, {"id": "b", "text": "Syntax error"}, {"id": "c", "text": "Logic error"}, {"id": "d", "text": "A warning message only, the program continues"}], "answer": "a", "explain": "الأخطاء التي تظهر أثناء التشغيل وتوقف البرنامج بشكل غير طبيعي هي Runtime Errors."}, {"id": "c1q6", "chapter": 1, "q_en": "In a flowchart, which symbol denotes a decision or a branch (If/Then/Else)?", "q_ar": "في المخطط الانسيابي، أي رمز يُستخدم للدلالة على قرار أو تفرّع؟", "options": [{"id": "a", "text": "Diamond"}, {"id": "b", "text": "Oval"}, {"id": "c", "text": "Rectangle"}, {"id": "d", "text": "Parallelogram, which is used for input and output"}], "answer": "a", "explain": "المعيّن Diamond للقرار، والبيضاوي Oval للبداية والنهاية، والمستطيل Rectangle للمعالجة، ومتوازي الأضلاع Parallelogram للإدخال والإخراج."}, {"id": "c1q7", "chapter": 1, "q_en": "In a flowchart, which symbol denotes the beginning or the end of the program?", "q_ar": "في المخطط الانسيابي، أي رمز يدل على بداية البرنامج أو نهايته؟", "options": [{"id": "a", "text": "Oval"}, {"id": "b", "text": "Diamond"}, {"id": "c", "text": "Flow line"}, {"id": "d", "text": "Rectangle, the same symbol used for a process"}], "answer": "a", "explain": "الشكل البيضاوي Oval يُستخدم لبداية ونهاية البرنامج."}, {"id": "c1q8", "chapter": 1, "q_en": "Which statement about comments in Python is TRUE?", "q_ar": "أي العبارات التالية صحيحة بخصوص التعليقات في بايثون؟", "options": [{"id": "a", "text": "They are ignored by the interpreter when the program is executed"}, {"id": "b", "text": "They are executed after all the other statements"}, {"id": "c", "text": "Every Python statement must be followed by a comment"}, {"id": "d", "text": "A line comment in Python must start with two slashes (//)"}], "answer": "a", "explain": "التعليقات ليست عبارات برمجية ويتجاهلها المفسّر. يسبقها # للسطر الواحد، أو تُحاط بـ ''' للفقرة."}, {"id": "c1q9", "chapter": 1, "q_en": "What is the output of the following code?\n\n# Display a message\nprint(\"Python is fun\")", "q_ar": "ما الذي سيتم عرضه عند تنفيذ الأوامر البرمجية أعلاه؟", "options": [{"id": "a", "text": "Python is fun"}, {"id": "b", "text": "# Display a message\nPython is fun"}, {"id": "c", "text": "\"Python is fun\""}, {"id": "d", "text": "An error, because the comment is before the statement"}], "answer": "a", "explain": "السطر الأول تعليق يتجاهله المفسّر، والسطر الثاني يطبع النص بدون علامات التنصيص."}, {"id": "c1q10", "chapter": 1, "q_en": "Which of the following is NOT one of the three required properties of a good algorithm as described in the slides?", "q_ar": "أي مما يلي ليس من الخصائص الثلاث المطلوبة في الخوارزمية الجيدة كما ورد في السلايدات؟", "options": [{"id": "a", "text": "Its steps must be written in Python"}, {"id": "b", "text": "Its steps must be obvious"}, {"id": "c", "text": "Its steps must be logical"}, {"id": "d", "text": "Its steps must be sequential"}], "answer": "a", "explain": "الخوارزمية تُكتب بأي طريقة (جمل عادية أو Pseudocode أو Flowchart) — لغة البرمجة تأتي في مرحلة التنفيذ Implementation."}, {"id": "c1q11", "chapter": 1, "q_en": "Which phase of writing a program includes Analysis & Specification, the general solution, and verification?", "q_ar": "أي مرحلة من مراحل كتابة البرنامج تشمل التحليل والمواصفات والحل العام والتحقق؟", "options": [{"id": "a", "text": "Problem-Solving Phase"}, {"id": "b", "text": "Implementation Phase"}, {"id": "c", "text": "Maintenance"}, {"id": "d", "text": "The testing phase that runs after coding"}], "answer": "a", "explain": "مرحلة حل المشكلة Problem-Solving Phase تضم: Analysis & Specification ثم General Solution (Algorithm) ثم Verify."}, {"id": "c1q12", "chapter": 1, "q_en": "What is the output of the following code?\n\nprint(\"Welcome to Python\")\n Print(\"Python is fun\")", "q_ar": "ما الذي سيتم عرضه عند تنفيذ الأوامر البرمجية أعلاه؟", "options": [{"id": "a", "text": "An error message, because of the wrong indentation in line 2"}, {"id": "b", "text": "Welcome to Python\nPython is fun"}, {"id": "c", "text": "Welcome to Python only, and line 2 is ignored"}, {"id": "d", "text": "Python is fun"}], "answer": "a", "explain": "السطر الثاني فيه مسافة بادئة خاطئة (وأيضاً Print بحرف كبير). بايثون حساس للمسافة البادئة ولحالة الأحرف."}, {"id": "c2q1", "chapter": 2, "q_en": "What is the output of the following code?\n\nnumber = 9.5\nx = int(number)\nprint(x)", "q_ar": "ما الذي سيتم عرضه عند تنفيذ الأوامر البرمجية أعلاه؟", "options": [{"id": "a", "text": "9"}, {"id": "b", "text": "9.5"}, {"id": "c", "text": "9.0"}, {"id": "d", "text": "10"}], "answer": "a", "explain": "الدالة int() تقتطع الجزء العشري (truncation) ولا تقرّب، فيصبح 9.5 إلى 9."}, {"id": "c2q2", "chapter": 2, "q_en": "What is the output of the following code?\n\ncounter = 5\ncounter += 2\ncounter -= 1\nprint(counter)", "q_ar": "ما الذي سيتم عرضه عند تنفيذ الأوامر البرمجية أعلاه؟", "options": [{"id": "a", "text": "6"}, {"id": "b", "text": "5"}, {"id": "c", "text": "7"}, {"id": "d", "text": "8"}], "answer": "a", "explain": "counter = 5 ثم += 2 تجعلها 7 ثم -= 1 تجعلها 6."}, {"id": "c2q3", "chapter": 2, "q_en": "What is the result of the following expression?\n\n42 // 5", "q_ar": "ما ناتج التعبير أعلاه؟", "options": [{"id": "a", "text": "8"}, {"id": "b", "text": "8.4"}, {"id": "c", "text": "2"}, {"id": "d", "text": "9"}], "answer": "a", "explain": "المعامل // قسمة صحيحة تقتطع الكسر: 42 // 5 = 8 بينما 42 / 5 = 8.4 و 42 % 5 = 2."}, {"id": "c2q4", "chapter": 2, "q_en": "What is the result of the following expression?\n\n45 + 4 * 4 - 2", "q_ar": "ما ناتج التعبير أعلاه؟", "options": [{"id": "a", "text": "59"}, {"id": "b", "text": "194"}, {"id": "c", "text": "47"}, {"id": "d", "text": "61"}], "answer": "a", "explain": "الضرب قبل الجمع والطرح: 4 * 4 = 16 ثم 45 + 16 - 2 = 59."}, {"id": "c2q5", "chapter": 2, "q_en": "Assume a = 1. What is the value of a after the statement below?\n\na //= 4", "q_ar": "إذا كانت a = 1، ما قيمتها بعد تنفيذ العبارة أعلاه؟", "options": [{"id": "a", "text": "0"}, {"id": "b", "text": "0.25"}, {"id": "c", "text": "1"}, {"id": "d", "text": "4"}], "answer": "a", "explain": "a //= 4 تعادل a = a // 4 أي 1 // 4 = 0 (قسمة صحيحة). بينما a /= 4 تعطي 0.25."}, {"id": "c2q6", "chapter": 2, "q_en": "What does the input function return?", "q_ar": "ماذا تُرجع دالة input؟", "options": [{"id": "a", "text": "A string value, even if the user enters a number"}, {"id": "b", "text": "An integer value always"}, {"id": "c", "text": "A float value always"}, {"id": "d", "text": "A value whose type depends on what the user typed in the console"}], "answer": "a", "explain": "دالة input تُرجع المُدخل دائماً كنص (string)، ولهذا نستخدم eval أو int لتحويله إلى رقم."}, {"id": "c2q7", "chapter": 2, "q_en": "Which of the following is a correct way to read a number from the user and store it in x?", "q_ar": "أي مما يلي طريقة صحيحة لقراءة رقم من المستخدم وتخزينه في x؟", "options": [{"id": "a", "text": "x = eval(input(\"Enter x: \"))"}, {"id": "b", "text": "x = input(\"Enter x: \") + 0"}, {"id": "c", "text": "x = print(input(\"Enter x: \"))"}, {"id": "d", "text": "x = int(input(\"Enter x: \")) is only correct for float values"}], "answer": "a", "explain": "eval تحوّل النص المدخل إلى قيمة رقمية. والخيار الثاني يعطي TypeError لأن String + Number غير مسموح."}, {"id": "c2q8", "chapter": 2, "q_en": "Assume a = 1 and b = 2. What are a and b after the following statement?\n\na, b = b, a", "q_ar": "إذا كانت a = 1 و b = 2، ما قيمتهما بعد تنفيذ العبارة أعلاه؟", "options": [{"id": "a", "text": "a = 2 and b = 1"}, {"id": "b", "text": "a = 1 and b = 2"}, {"id": "c", "text": "a = 2 and b = 2"}, {"id": "d", "text": "An error, because a temp variable is required to swap"}], "answer": "a", "explain": "الإسناد المتزامن يحسب الطرف الأيمن كاملاً أولاً ثم يُسند، فيتم التبديل بدون متغير مؤقت."}, {"id": "c2q9", "chapter": 2, "q_en": "Which of the following is a valid identifier in Python?", "q_ar": "أي مما يلي معرّف (identifier) صحيح في بايثون؟", "options": [{"id": "a", "text": "student_name"}, {"id": "b", "text": "2ndValue"}, {"id": "c", "text": "else"}, {"id": "d", "text": "my name"}], "answer": "a", "explain": "المعرّف يبدأ بحرف أو شرطة سفلية، ولا يبدأ برقم، ولا يكون كلمة محجوزة، ولا يحتوي مسافات."}, {"id": "c2q10", "chapter": 2, "q_en": "By convention, how should a named constant be written in Python?", "q_ar": "حسب الاصطلاح المتّبع، كيف يُكتب الثابت المسمّى في بايثون؟", "options": [{"id": "a", "text": "In all uppercase letters, using underscores between words, such as MAX_VALUE"}, {"id": "b", "text": "In camelCase, such as maxValue"}, {"id": "c", "text": "Using the reserved word const before the name"}, {"id": "d", "text": "In all lowercase letters, such as max_value"}], "answer": "a", "explain": "بايثون ليس فيه صيغة خاصة للثوابت، فنميّزها بكتابتها بأحرف كبيرة مثل PI و MAX_VALUE."}, {"id": "c2q11", "chapter": 2, "q_en": "What is the output of the following code?\n\nseconds = 500\nprint(seconds // 60, seconds % 60)", "q_ar": "ما الذي سيتم عرضه عند تنفيذ الأوامر البرمجية أعلاه؟", "options": [{"id": "a", "text": "8 20"}, {"id": "b", "text": "8.33 20"}, {"id": "c", "text": "20 8"}, {"id": "d", "text": "9 20"}], "answer": "a", "explain": "// تعطي عدد الدقائق الكاملة (8) و % تعطي الثواني المتبقية (20)."}, {"id": "c2q12", "chapter": 2, "q_en": "Which statement about the functions int and round is TRUE?", "q_ar": "أي العبارات التالية صحيحة بخصوص الدالتين int و round؟", "options": [{"id": "a", "text": "They do not change the variable being converted; they return a new value"}, {"id": "b", "text": "They permanently change the value stored in the variable"}, {"id": "c", "text": "Both of them round the number to the nearest whole value"}, {"id": "d", "text": "int can be used only with strings and round only with floats"}], "answer": "a", "explain": "الدالتان ترجعان قيمة جديدة ولا تغيّران المتغير، ولتغييره نكتب value = int(value). وأيضاً int تقتطع و round تقرّب."}, {"id": "c3q1", "chapter": 3, "q_en": "What is the output of the following statement?\n\nprint(max(33, 200, 11, 50))", "q_ar": "ما الذي سيتم عرضه عند تنفيذ الأمر البرمجي أعلاه؟", "options": [{"id": "a", "text": "200"}, {"id": "b", "text": "11"}, {"id": "c", "text": "50"}, {"id": "d", "text": "33"}], "answer": "a", "explain": "الدالة max تُرجع أكبر قيمة بين القيم المعطاة."}, {"id": "c3q2", "chapter": 3, "q_en": "What is the output of the following code?\n\nx = 12.6722\nprint(format(x, \"8.3f\"))\n\nNote: the □ symbol represents one space", "q_ar": "ما الذي سيتم عرضه عند تنفيذ الأوامر البرمجية أعلاه؟ (الرمز □ يمثل مساحة فارغة)", "options": [{"id": "a", "text": "□□12.672"}, {"id": "b", "text": "□□□12.672"}, {"id": "c", "text": "12.672□□□"}, {"id": "d", "text": "12672.2"}], "answer": "a", "explain": "الناتج 12.672 يشغل 6 خانات (الفاصلة تُحسب خانة) والعرض المطلوب 8، فتُضاف مسافتان على اليسار لأن المحاذاة الافتراضية لليمين."}, {"id": "c3q3", "chapter": 3, "q_en": "What is the output of the following statement?\n\nprint(format(57.467657, \".2f\"))", "q_ar": "ما الذي سيتم عرضه عند تنفيذ الأمر البرمجي أعلاه؟", "options": [{"id": "a", "text": "57.47"}, {"id": "b", "text": "57.46"}, {"id": "c", "text": "57.467657"}, {"id": "d", "text": "Five spaces followed by 57.47"}], "answer": "a", "explain": "عند حذف العرض يُضبط تلقائياً على الحجم اللازم، والتقريب لخانتين يعطي 57.47."}, {"id": "c3q4", "chapter": 3, "q_en": "What is the output of the following code?\n\nprint(\"ABC\\tDEF\")", "q_ar": "ما الذي سيتم عرضه عند تنفيذ الأمر البرمجي أعلاه؟", "options": [{"id": "a", "text": "ABC    DEF  (a tab between them)"}, {"id": "b", "text": "ABC\\tDEF"}, {"id": "c", "text": "ABC and DEF on two separate lines"}, {"id": "d", "text": "ABCDEF"}], "answer": "a", "explain": "التسلسل \\t هو Tab. بينما \\n سطر جديد و \\b حذف حرف و \\r إرجاع المؤشر لأول السطر."}, {"id": "c3q5", "chapter": 3, "q_en": "Which statement correctly prints the following output?\n\nHe said, \"OK\"", "q_ar": "أي عبارة تطبع المخرجات أعلاه بشكل صحيح؟", "options": [{"id": "a", "text": "print(\"He said, \\\"OK\\\"\")"}, {"id": "b", "text": "print(\"He said, \"OK\"\")"}, {"id": "c", "text": "print(He said, \"OK\")"}, {"id": "d", "text": "print(\"He said, \\n OK \\n\")"}], "answer": "a", "explain": "نستخدم تسلسل الهروب \\\" لطباعة علامة التنصيص المزدوجة داخل نص محاط بعلامات مزدوجة."}, {"id": "c3q6", "chapter": 3, "q_en": "What is the output of the following code?\n\nprint(\"AAA\", end = ' ')\nprint(\"BBB\")", "q_ar": "ما الذي سيتم عرضه عند تنفيذ الأوامر البرمجية أعلاه؟", "options": [{"id": "a", "text": "AAA BBB  (on one line)"}, {"id": "b", "text": "AAA and BBB on two separate lines"}, {"id": "c", "text": "AAABBB"}, {"id": "d", "text": "AAA ' ' BBB"}], "answer": "a", "explain": "الوسيط end يستبدل سطر النهاية الافتراضي \\n، فتُطبع المخرجات على سطر واحد مفصولة بمسافة."}, {"id": "c3q7", "chapter": 3, "q_en": "What is the result of the following code?\n\nsum = 2 + 3\nprint(sum)\ns = '2' + '3'\nprint(s)", "q_ar": "ما ناتج تنفيذ الأوامر البرمجية أعلاه؟", "options": [{"id": "a", "text": "5 then 23"}, {"id": "b", "text": "5 then 5"}, {"id": "c", "text": "23 then 23"}, {"id": "d", "text": "5 then an error message"}], "answer": "a", "explain": "جمع رقمين يعطي 5، أما دمج نصين بالمعامل + فيعطي '23'. (Check Point #3)"}, {"id": "c3q8", "chapter": 3, "q_en": "What are the results of math.ceil(-2.5) and math.floor(-2.5)?", "q_ar": "ما ناتج math.ceil(-2.5) و math.floor(-2.5) على الترتيب؟", "options": [{"id": "a", "text": "-2 and -3"}, {"id": "b", "text": "-3 and -2"}, {"id": "c", "text": "-2 and -2"}, {"id": "d", "text": "-3 and -3"}], "answer": "a", "explain": "ceil تقرّب لأعلى (نحو +∞) فتعطي -2، و floor تقرّب لأسفل (نحو -∞) فتعطي -3."}, {"id": "c3q9", "chapter": 3, "q_en": "What must you do before using the functions of the math module?", "q_ar": "ماذا يجب أن تفعل قبل استخدام دوال وحدة math؟", "options": [{"id": "a", "text": "Import the module using: import math"}, {"id": "b", "text": "Nothing, because math functions are built-in and always available"}, {"id": "c", "text": "Define the constant pi manually at the top of the program"}, {"id": "d", "text": "Install the math module from the Python website first"}], "answer": "a", "explain": "دوال math ليست مدمجة built-in، فيجب استيراد الوحدة أولاً: import math."}, {"id": "c3q10", "chapter": 3, "q_en": "What is the output of the following statement?\n\nprint(format(\"Welcome\", \">10s\"))\n\nNote: the □ symbol represents one space", "q_ar": "ما الذي سيتم عرضه عند تنفيذ الأمر البرمجي أعلاه؟ (الرمز □ يمثل مساحة فارغة)", "options": [{"id": "a", "text": "□□□Welcome"}, {"id": "b", "text": "Welcome□□□"}, {"id": "c", "text": "Welcome"}, {"id": "d", "text": "□□□Welcome□□□"}], "answer": "a", "explain": "النص افتراضياً يُحاذى لليسار، والرمز > يجعله محاذى لليمين. الكلمة 7 أحرف والعرض 10 فتُضاف 3 مسافات قبلها."}, {"id": "c4q1", "chapter": 4, "q_en": "What is the output of the following code?\n\nx = 10 > 20\nprint(x)", "q_ar": "ما الذي سيتم عرضه عند تنفيذ الأوامر البرمجية أعلاه؟", "options": [{"id": "a", "text": "False"}, {"id": "b", "text": "True"}, {"id": "c", "text": "0"}, {"id": "d", "text": "An error, because x must be a number"}], "answer": "a", "explain": "التعبير المنطقي 10 > 20 ناتجه False، ويُخزَّن في متغير منطقي Boolean variable."}, {"id": "c4q2", "chapter": 4, "q_en": "What is the output of the following statement?\n\nprint(int(20 > 50))", "q_ar": "ما الذي سيتم عرضه عند تنفيذ الأمر البرمجي أعلاه؟", "options": [{"id": "a", "text": "0"}, {"id": "b", "text": "1"}, {"id": "c", "text": "False"}, {"id": "d", "text": "20"}], "answer": "a", "explain": "داخلياً يستخدم بايثون 1 للقيمة True و 0 للقيمة False، والتعبير 20 > 50 قيمته False أي 0."}, {"id": "c4q3", "chapter": 4, "q_en": "What is the output of the following statement?\n\nprint(bool(-20))", "q_ar": "ما الذي سيتم عرضه عند تنفيذ الأمر البرمجي أعلاه؟", "options": [{"id": "a", "text": "True"}, {"id": "b", "text": "False"}, {"id": "c", "text": "-20"}, {"id": "d", "text": "1"}], "answer": "a", "explain": "الدالة bool تُرجع False للقيمة 0 فقط، وأي قيمة أخرى (موجبة أو سالبة) تُرجع True."}, {"id": "c4q4", "chapter": 4, "q_en": "Which function generates a random integer i such that 10 <= i <= 50?", "q_ar": "أي دالة تولّد عدداً صحيحاً عشوائياً i بحيث 10 ≤ i ≤ 50؟", "options": [{"id": "a", "text": "random.randint(10, 50)"}, {"id": "b", "text": "random.randrange(10, 50)"}, {"id": "c", "text": "random.random(10, 50)"}, {"id": "d", "text": "random.randint(10, 49) which also includes 50"}], "answer": "a", "explain": "randint(a, b) تشمل الطرفين، أما randrange(a, b) فتتوقف عند b-1، فيكون البديل randrange(10, 51)."}, {"id": "c4q5", "chapter": 4, "q_en": "Assuming x = 1, what is the result of the following Boolean expression?\n\nnot (x > 0) and (x > 0)", "q_ar": "إذا كانت x = 1، ما ناتج التعبير المنطقي أعلاه؟", "options": [{"id": "a", "text": "False"}, {"id": "b", "text": "True"}, {"id": "c", "text": "1"}, {"id": "d", "text": "An error, because not cannot be combined with and"}], "answer": "a", "explain": "x > 0 صحيح True، فيصبح التعبير: False and True = False."}, {"id": "c4q6", "chapter": 4, "q_en": "Assuming x = 4 and y = 5, what is the result of the following expression?\n\nx != y == 5", "q_ar": "إذا كانت x = 4 و y = 5، ما ناتج التعبير أعلاه؟", "options": [{"id": "a", "text": "True"}, {"id": "b", "text": "False"}, {"id": "c", "text": "5"}, {"id": "d", "text": "A syntax error, because two operators cannot be chained"}], "answer": "a", "explain": "بايثون يسمح بتسلسل المقارنات: (x != y) and (y == 5) أي True and True = True. (Check Point #17)"}, {"id": "c4q7", "chapter": 4, "q_en": "Which Boolean expression evaluates to True if num is between 1 and 100?", "q_ar": "أي تعبير منطقي يكون ناتجه True إذا كانت num بين 1 و 100؟", "options": [{"id": "a", "text": "1 <= num <= 100"}, {"id": "b", "text": "1 <= num or num <= 100"}, {"id": "c", "text": "num >= 1 or num <= 100"}, {"id": "d", "text": "1 < num < 100 which also includes both 1 and 100"}], "answer": "a", "explain": "التعبير 1 <= num <= 100 يعادل num >= 1 and num <= 100. استخدام or يجعل التعبير صحيحاً لأي رقم تقريباً."}, {"id": "c4q8", "chapter": 4, "q_en": "According to De Morgan's law, the expression not (number == 2 or number == 3) is better written as:", "q_ar": "حسب قوانين دي مورغان، التعبير أعلاه يُكتب بشكل أفضل كالتالي:", "options": [{"id": "a", "text": "number != 2 and number != 3"}, {"id": "b", "text": "number != 2 or number != 3"}, {"id": "c", "text": "not number == 2 or not number == 3"}, {"id": "d", "text": "number == 2 and number == 3"}], "answer": "a", "explain": "نفي الـ or يتحول إلى and مع نفي كل طرف: not (A or B) = not A and not B."}, {"id": "c4q9", "chapter": 4, "q_en": "What is the output of the following code?\n\nscore = 70.0\nif score >= 90.0:\n    grade = 'A'\nelif score >= 80.0:\n    grade = 'B'\nelif score >= 70.0:\n    grade = 'C'\nelse:\n    grade = 'F'\nprint(grade)", "q_ar": "ما الذي سيتم عرضه عند تنفيذ الأوامر البرمجية أعلاه؟", "options": [{"id": "a", "text": "C"}, {"id": "b", "text": "B"}, {"id": "c", "text": "F"}, {"id": "d", "text": "A"}], "answer": "a", "explain": "الشرطان الأولان False، والثالث score >= 70.0 صحيح فيُسند 'C' وتتوقف السلسلة عنده."}, {"id": "c4q10", "chapter": 4, "q_en": "Rewrite the following using a conditional expression:\n\nif ages >= 16:\n    ticketPrice = 20\nelse:\n    ticketPrice = 10", "q_ar": "أعد كتابة الجملة أعلاه باستخدام تعبير شرطي:", "options": [{"id": "a", "text": "ticketPrice = 20 if ages >= 16 else 10"}, {"id": "b", "text": "ticketPrice = if ages >= 16: 20 else: 10"}, {"id": "c", "text": "ticketPrice = (ages >= 16) ? 20 : 10"}, {"id": "d", "text": "ticketPrice = 20 else 10 if ages >= 16"}], "answer": "a", "explain": "صيغة التعبير الشرطي في بايثون: expression1 if boolean-expression else expression2."}, {"id": "c4q11", "chapter": 4, "q_en": "What is the output of the following code?\n\nradius = -20\nif radius >= 0:\n    area = radius * radius * 3.14\nprint(\"The area is\", area)", "q_ar": "ما الذي سيتم عرضه عند تنفيذ الأوامر البرمجية أعلاه؟", "options": [{"id": "a", "text": "NameError: name 'area' is not defined"}, {"id": "b", "text": "The area is 1256.0"}, {"id": "c", "text": "Nothing at all"}, {"id": "d", "text": "The area is 0"}], "answer": "a", "explain": "الشرط False فلم يُنشأ المتغير area، وجملة print خارج كتلة if فتُنفَّذ وتسبب NameError. الحل: وضع print داخل الكتلة."}, {"id": "c4q12", "chapter": 4, "q_en": "A year is a leap year if it is divisible by 4 but not by 100, or if it is divisible by 400. Which expression is correct?", "q_ar": "السنة كبيسة إذا قبلت القسمة على 4 ولم تقبل القسمة على 100، أو قبلت القسمة على 400. أي تعبير صحيح؟", "options": [{"id": "a", "text": "(year % 4 == 0 and year % 100 != 0) or (year % 400 == 0)"}, {"id": "b", "text": "(year % 4 == 0 or year % 100 != 0) and (year % 400 == 0)"}, {"id": "c", "text": "year % 4 == 0 and year % 100 != 0 and year % 400 == 0"}, {"id": "d", "text": "(year // 4 == 0 and year // 100 != 0) or (year // 400 == 0)"}], "answer": "a", "explain": "هذا هو التعبير المستخدم في برنامج LeapYear: الشرطان مجموعان بـ and ثم or مع شرط 400."}, {"id": "c5q1", "chapter": 5, "q_en": "What is the output of the following code?\n\nfor i in range(4, 8):\n    print(i, end = ' ')", "q_ar": "ما الذي سيتم عرضه عند تنفيذ الأوامر البرمجية أعلاه؟", "options": [{"id": "a", "text": "4 5 6 7"}, {"id": "b", "text": "4 5 6 7 8"}, {"id": "c", "text": "5 6 7 8"}, {"id": "d", "text": "0 1 2 3"}], "answer": "a", "explain": "الدالة range(a, b) تُنتج التسلسل من a إلى b-1، فلا تشمل 8."}, {"id": "c5q2", "chapter": 5, "q_en": "What is the sequence produced by range(3, 9, 2)?", "q_ar": "ما التسلسل الذي تنتجه range(3, 9, 2)؟", "options": [{"id": "a", "text": "3, 5, 7"}, {"id": "b", "text": "3, 5, 7, 9"}, {"id": "c", "text": "3, 4, 5, 6, 7, 8"}, {"id": "d", "text": "2, 4, 6, 8"}], "answer": "a", "explain": "القيمة الأولى 3 وخطوة الزيادة 2 والحد 9 غير مشمول، فيكون التسلسل 3 و 5 و 7."}, {"id": "c5q3", "chapter": 5, "q_en": "What is the sequence produced by range(5, 1, -1)?", "q_ar": "ما التسلسل الذي تنتجه range(5, 1, -1)؟", "options": [{"id": "a", "text": "5, 4, 3, 2"}, {"id": "b", "text": "5, 4, 3, 2, 1"}, {"id": "c", "text": "1, 2, 3, 4, 5"}, {"id": "d", "text": "An empty sequence"}], "answer": "a", "explain": "عندما تكون الخطوة سالبة يعد التسلسل تنازلياً، وآخر رقم يجب أن يكون أكبر من الحد 1."}, {"id": "c5q4", "chapter": 5, "q_en": "What is the sequence produced by range(2, 2)?", "q_ar": "ما التسلسل الذي تنتجه range(2, 2)؟", "options": [{"id": "a", "text": "An empty sequence"}, {"id": "b", "text": "2"}, {"id": "c", "text": "0, 1"}, {"id": "d", "text": "2, 2"}], "answer": "a", "explain": "البداية تساوي النهاية فلا يوجد أي عنصر، والنتيجة تسلسل فارغ [] ولا تُنفَّذ الحلقة أبداً."}, {"id": "c5q5", "chapter": 5, "q_en": "What is the output of the following code?\n\nfor v in range(6.5):\n    print(v)", "q_ar": "ما الذي سيتم عرضه عند تنفيذ الأوامر البرمجية أعلاه؟", "options": [{"id": "a", "text": "TypeError: 'float' object cannot be interpreted as an integer"}, {"id": "b", "text": "0 1 2 3 4 5 6"}, {"id": "c", "text": "0 1 2 3 4 5"}, {"id": "d", "text": "0.0 1.0 2.0 3.0 4.0 5.0 6.0"}], "answer": "a", "explain": "أعداد الدالة range يجب أن تكون صحيحة (integers)، فتمرير عدد عشري يسبب TypeError."}, {"id": "c5q6", "chapter": 5, "q_en": "Which keyword immediately terminates the whole loop?", "q_ar": "أي كلمة مفتاحية تُنهي الحلقة كاملةً فوراً؟", "options": [{"id": "a", "text": "break"}, {"id": "b", "text": "continue"}, {"id": "c", "text": "return"}, {"id": "d", "text": "exit, which also ends the current iteration only"}], "answer": "a", "explain": "الكلمة break تخرج من الحلقة كاملة، أما continue فتنهي الدورة الحالية فقط وتنتقل للدورة التالية."}, {"id": "c5q7", "chapter": 5, "q_en": "What is the output of the following code?\n\ncount = 0\nwhile count < 3:\n    print(\"Hi\", end = ' ')\n    count += 1", "q_ar": "ما الذي سيتم عرضه عند تنفيذ الأوامر البرمجية أعلاه؟", "options": [{"id": "a", "text": "Hi Hi Hi"}, {"id": "b", "text": "Hi Hi"}, {"id": "c", "text": "Hi Hi Hi Hi"}, {"id": "d", "text": "An infinite loop that never stops printing Hi"}], "answer": "a", "explain": "تُنفَّذ الحلقة للقيم 0 و 1 و 2 أي ثلاث مرات، ثم يصبح count = 3 فيكون الشرط False."}, {"id": "c5q8", "chapter": 5, "q_en": "What happens if you forget the statement count = count + 1 inside a while loop controlled by count?", "q_ar": "ماذا يحدث إذا نسيت العبارة count = count + 1 داخل حلقة while محكومة بـ count؟", "options": [{"id": "a", "text": "The loop becomes an infinite loop"}, {"id": "b", "text": "The loop runs exactly once"}, {"id": "c", "text": "Python reports a syntax error"}, {"id": "d", "text": "The loop does not run at all"}], "answer": "a", "explain": "بدون تغيير يجعل الشرط False تستمر الحلقة إلى ما لا نهاية (Infinite Loop)."}, {"id": "c5q9", "chapter": 5, "q_en": "What is the output of the following code?\n\nsum = 0\nfor i in range(1, 5):\n    sum += i\nprint(sum)", "q_ar": "ما الذي سيتم عرضه عند تنفيذ الأوامر البرمجية أعلاه؟", "options": [{"id": "a", "text": "10"}, {"id": "b", "text": "15"}, {"id": "c", "text": "6"}, {"id": "d", "text": "4"}], "answer": "a", "explain": "التسلسل هو 1 و 2 و 3 و 4 (الرقم 5 غير مشمول) ومجموعها 10. لجمع 1 إلى 5 نكتب range(1, 6)."}, {"id": "c5q10", "chapter": 5, "q_en": "How many times will the body of the inner loop execute?\n\nfor i in range(3):\n    for j in range(4):\n        print(i, j)", "q_ar": "كم مرة سيُنفَّذ جسم الحلقة الداخلية في الكود أعلاه؟", "options": [{"id": "a", "text": "12"}, {"id": "b", "text": "7"}, {"id": "c", "text": "4"}, {"id": "d", "text": "3"}], "answer": "a", "explain": "في الحلقات المتداخلة: عدد دورات الخارجية × عدد دورات الداخلية = 3 × 4 = 12."}, {"id": "c5q11", "chapter": 5, "q_en": "What is the output of the following code?\n\nsum = 0\nnumber = 0\nwhile number < 20:\n    number += 1\n    sum += number\n    if sum >= 100:\n        break\nprint(number, sum)", "q_ar": "ما الذي سيتم عرضه عند تنفيذ الأوامر البرمجية أعلاه؟", "options": [{"id": "a", "text": "14 105"}, {"id": "b", "text": "20 210"}, {"id": "c", "text": "13 91"}, {"id": "d", "text": "15 120"}], "answer": "a", "explain": "يتوقف التنفيذ عند أول قيمة يصبح فيها المجموع ≥ 100: عند number = 14 يصبح sum = 105. وبدون break لكان الناتج 20 و 210."}, {"id": "c5q12", "chapter": 5, "q_en": "Which of the following describes a while loop correctly?", "q_ar": "أي مما يلي يصف حلقة while بشكل صحيح؟", "options": [{"id": "a", "text": "It is a condition-controlled loop that repeats as long as the condition is True"}, {"id": "b", "text": "It is a count-controlled loop that repeats a specified number of times"}, {"id": "c", "text": "It always executes its body at least one time before testing the condition"}, {"id": "d", "text": "It can only be used with the range function"}], "answer": "a", "explain": "حلقة while محكومة بشرط (condition-controlled)، بينما حلقة for محكومة بعدّاد (count-controlled)."}, {"id": "c6q1", "chapter": 6, "q_en": "What is the output of the following code?\n\ndef sum(number1, number2):\n    total = number1 + number2\n\nprint(sum(1, 2))", "q_ar": "ما الذي سيتم عرضه عند تنفيذ الأوامر البرمجية أعلاه؟", "options": [{"id": "a", "text": "None"}, {"id": "b", "text": "3"}, {"id": "c", "text": "0"}, {"id": "d", "text": "An error message, because the function must return a value"}], "answer": "a", "explain": "الدالة ليس فيها return، وكل دالة في بايثون تُرجع None افتراضياً، لذلك تُسمى None function أو void function."}, {"id": "c6q2", "chapter": 6, "q_en": "What is the output of the following code?\n\ndef A():\n    return 1\n    print(\"A\")\n    return 2\n\ndef B():\n    print(\"B\")\n    if not True:\n        return 10\n    else:\n        return 3\n\nr = A()\nr += B()\nprint(r)", "q_ar": "ما الذي سيتم عرضه عند تنفيذ الأوامر البرمجية أعلاه؟", "options": [{"id": "a", "text": "B then 4"}, {"id": "b", "text": "A then B then 3"}, {"id": "c", "text": "B then 11"}, {"id": "d", "text": "A then 4"}], "answer": "a", "explain": "الدالة تنتهي فور تنفيذ return فلا يُطبع \"A\". والدالة B تطبع B وترجع 3، فيكون r = 1 + 3 = 4."}, {"id": "c6q3", "chapter": 6, "q_en": "What are the variables in the function header known as?", "q_ar": "ماذا تُسمّى المتغيرات المكتوبة في ترويسة الدالة؟", "options": [{"id": "a", "text": "Formal parameters"}, {"id": "b", "text": "Actual parameters"}, {"id": "c", "text": "Arguments"}, {"id": "d", "text": "Return values that are passed back to the caller"}], "answer": "a", "explain": "المتغيرات في الترويسة هي Formal Parameters، أما القيم المُمرَّرة عند الاستدعاء فهي Actual Parameters أو Arguments."}, {"id": "c6q4", "chapter": 6, "q_en": "What is the output of the following code?\n\ndef main():\n    print(min(5, 6))\n\ndef min(n1, n2):\n    smallest = n1\n    if n2 < smallest:\n        smallest = n2\n\nmain()", "q_ar": "ما الذي سيتم عرضه عند تنفيذ الأوامر البرمجية أعلاه؟", "options": [{"id": "a", "text": "None"}, {"id": "b", "text": "5"}, {"id": "c", "text": "6"}, {"id": "d", "text": "An error, because min is defined after main"}], "answer": "a", "explain": "الدالة min تحسب القيمة الصغرى لكنها لا تُرجعها (لا يوجد return smallest)، لذلك تُرجع None. (Check Point #7)"}, {"id": "c6q5", "chapter": 6, "q_en": "A function definition in Python:", "q_ar": "تعريف الدالة في بايثون:", "options": [{"id": "a", "text": "Defines the function but does not cause it to execute"}, {"id": "b", "text": "Defines the function and executes it immediately"}, {"id": "c", "text": "Must always appear before the main function in the file"}, {"id": "d", "text": "Must always contain at least one parameter and one return statement"}], "answer": "a", "explain": "التعريف يخزّن الدالة في الذاكرة فقط، والتنفيذ يحدث عند الاستدعاء. كما أن ترتيب التعريف لا يهم والمعاملات اختيارية."}, {"id": "c6q6", "chapter": 6, "q_en": "Each time a function is called, the system creates an activation record that is placed in:", "q_ar": "في كل مرة تُستدعى فيها دالة، يُنشئ النظام سجل تفعيل يوضع في:", "options": [{"id": "a", "text": "The call stack, in a last-in first-out fashion"}, {"id": "b", "text": "The hard disk, until the program ends"}, {"id": "c", "text": "The source code file itself"}, {"id": "d", "text": "A queue, in a first-in first-out fashion"}], "answer": "a", "explain": "سجل التفعيل Activation Record يخزّن معاملات الدالة ومتغيراتها، ويوضع في Call Stack بنظام LIFO."}, {"id": "c6q7", "chapter": 6, "q_en": "Which of the following is NOT a benefit of using functions?", "q_ar": "أي مما يلي ليس من فوائد استخدام الدوال؟", "options": [{"id": "a", "text": "Making the program run without any errors"}, {"id": "b", "text": "Reusing code"}, {"id": "c", "text": "Reducing complexity"}, {"id": "d", "text": "Making the program easy to maintain"}], "answer": "a", "explain": "فوائد الدوال حسب Check Point #1: إعادة استخدام الكود، تقليل التعقيد، وسهولة الصيانة — وليست منع الأخطاء."}, {"id": "c6q8", "chapter": 6, "q_en": "Can a call to a value-returning function be a statement by itself?", "q_ar": "هل يمكن أن يكون استدعاء دالة تُرجع قيمة عبارةً مستقلة بذاتها؟", "options": [{"id": "a", "text": "Yes, but the returned value will be ignored"}, {"id": "b", "text": "No, it always causes a syntax error"}, {"id": "c", "text": "Yes, and the returned value is printed automatically"}, {"id": "d", "text": "Only if the function returns None"}], "answer": "a", "explain": "مسموح لكنه نادر، وتُهمَل القيمة المرجعة. (Check Point #4)"}, {"id": "c6q9", "chapter": 6, "q_en": "What is the output of the following code?\n\ndef getHello(name):\n    return \"Hello \" + name\n\ngetHello(\"Ali\")\nprint(\"#\", getHello(\"Jamal\"), \"#\")", "q_ar": "ما الذي سيتم عرضه عند تنفيذ الأوامر البرمجية أعلاه؟", "options": [{"id": "a", "text": "# Hello Jamal #"}, {"id": "b", "text": "Hello Ali\n# Hello Jamal #"}, {"id": "c", "text": "# Hello Ali # Hello Jamal #"}, {"id": "d", "text": "Hello Ali"}], "answer": "a", "explain": "استدعاء getHello(\"Ali\") أُهملت قيمته المرجعة ولم تُطبع، والسطر الأخير فقط هو الذي يطبع."}, {"id": "c6q10", "chapter": 6, "q_en": "Which header is correct for a function that computes a sales commission from the sales amount and the commission rate, and returns a value?", "q_ar": "أي ترويسة صحيحة لدالة تحسب عمولة المبيعات من مبلغ المبيعات ونسبة العمولة وتُرجع قيمة؟", "options": [{"id": "a", "text": "def getCommission(salesAmount, commissionRate):"}, {"id": "b", "text": "def getCommission(salesAmount, commissionRate)"}, {"id": "c", "text": "function getCommission(salesAmount, commissionRate):"}, {"id": "d", "text": "def return getCommission(salesAmount, commissionRate):"}], "answer": "a", "explain": "الترويسة تبدأ بـ def ثم الاسم والمعاملات وتنتهي بنقطتين (:) — نسيان النقطتين خطأ Syntax شائع."}, {"id": "c7q1", "chapter": 7, "q_en": "Which of the following is TRUE about generative AI models?", "q_ar": "أي مما يلي صحيح بخصوص نماذج الذكاء الاصطناعي التوليدي؟", "options": [{"id": "a", "text": "They do not understand the content they generate"}, {"id": "b", "text": "They reason about problems the same way humans do"}, {"id": "c", "text": "They always produce correct and unbiased content"}, {"id": "d", "text": "They can only generate text and are unable to generate images or code"}], "answer": "a", "explain": "النماذج تنتج محتوى يشبه ما دُرّبت عليه، لكنها لا تفكر ولا تستنتج ولا تفهم ما تنتجه."}, {"id": "c7q2", "chapter": 7, "q_en": "In AI-assisted programming, who remains responsible for the final result?", "q_ar": "في البرمجة بمساعدة الذكاء الاصطناعي، من يبقى مسؤولاً عن النتيجة النهائية؟", "options": [{"id": "a", "text": "The programmer"}, {"id": "b", "text": "The AI assistant"}, {"id": "c", "text": "The company that trained the model"}, {"id": "d", "text": "Nobody, because the code is generated automatically"}], "answer": "a", "explain": "تعريف AI-Assisted Programming ينص صراحة على أن المبرمج يبقى مسؤولاً عن النتيجة النهائية."}, {"id": "c7q3", "chapter": 7, "q_en": "Which of the following is NOT one of the limitations of generative AI mentioned in the chapter?", "q_ar": "أي مما يلي ليس من حدود الذكاء الاصطناعي التوليدي المذكورة في الشابتر؟", "options": [{"id": "a", "text": "Slow typing speed"}, {"id": "b", "text": "Correctness"}, {"id": "c", "text": "Bias"}, {"id": "d", "text": "Easy to confuse"}], "answer": "a", "explain": "الحدود الثلاثة المذكورة هي: Correctness و Bias و Easy to Confuse."}, {"id": "c7q4", "chapter": 7, "q_en": "Why should you be careful about what you include in your prompts?", "q_ar": "لماذا يجب الحذر مما تضعه في الأوامر (prompts) التي ترسلها؟", "options": [{"id": "a", "text": "Some tools store prompts and may be trained on them, so the data is kept on the provider's servers"}, {"id": "b", "text": "Because prompts longer than 100 words are rejected by all AI tools"}, {"id": "c", "text": "Because prompts are always publicly visible to everyone on the internet"}, {"id": "d", "text": "Because the tool charges you per word that you type in the prompt"}], "answer": "a", "explain": "بعض الأدوات تخزّن الأوامر وقد تتدرب عليها، لذا احذر من البيانات الشخصية أو بيانات المرضى أو البيانات السرية."}, {"id": "c7q5", "chapter": 7, "q_en": "Which tool is used for all the practical activities in this chapter?", "q_ar": "ما الأداة المستخدمة في كل التطبيقات العملية في هذا الشابتر؟", "options": [{"id": "a", "text": "GitHub Copilot"}, {"id": "b", "text": "Gemini Code Assist"}, {"id": "c", "text": "Amazon Q Developer"}, {"id": "d", "text": "The PyCharm built-in AI debugger"}], "answer": "a", "explain": "الشابتر يذكر ثلاث أدوات لكنه ينص على أن GitHub Copilot هي المستخدمة في كل الأنشطة العملية."}, {"id": "c7q6", "chapter": 7, "q_en": "The following function should return the sum of all numbers from 1 to n. What are its two problems?\n\ndef calculate_sum(n)\n    total = 0\n    for i in range(1, n):\n        total = total + i\n    return total", "q_ar": "الدالة أعلاه يُفترض أن تُرجع مجموع الأعداد من 1 إلى n. ما المشكلتان فيها؟", "options": [{"id": "a", "text": "A missing colon (:) after the header, and range(1, n) excludes n"}, {"id": "b", "text": "A missing colon (:) only, and the logic is correct"}, {"id": "c", "text": "The variable total must be named sum, and the loop must be a while loop"}, {"id": "d", "text": "The function must not have a return statement inside it"}], "answer": "a", "explain": "الأول خطأ Syntax (النقطتان)، والثاني خطأ Logic لأن range(1, n) لا تشمل n فيجب كتابة range(1, n + 1)."}, {"id": "c7q7", "chapter": 7, "q_en": "For n = 5, the function with range(1, n) returns 10 instead of 15. What kind of error is this?", "q_ar": "للقيمة n = 5 ترجع الدالة التي تستخدم range(1, n) القيمة 10 بدل 15. ما نوع هذا الخطأ؟", "options": [{"id": "a", "text": "Logic error"}, {"id": "b", "text": "Syntax error"}, {"id": "c", "text": "Runtime error"}, {"id": "d", "text": "No error, because 10 is the correct mathematical answer"}], "answer": "a", "explain": "البرنامج يعمل بدون توقف لكن النتيجة غير صحيحة، وهذا تعريف الـ Logic Error."}, {"id": "c7q8", "chapter": 7, "q_en": "Which statement about coding assistants is TRUE?", "q_ar": "أي العبارات التالية صحيحة بخصوص مساعدات البرمجة؟", "options": [{"id": "a", "text": "They cannot replace studying and practicing programming"}, {"id": "b", "text": "They replace the need to learn programming concepts"}, {"id": "c", "text": "Their suggested changes should always be accepted without review"}, {"id": "d", "text": "They automatically know what your program is supposed to do"}], "answer": "a", "explain": "الشابتر ينص على أن المساعدات أدوات مساعدة فقط، ويجب مراجعة أي تعديل مقترح قبل قبوله."}];
+const CHAPTERS_META = [{"id": 1, "num": "1", "icon": "🧩", "color": "#2563eb", "title_ar": "مقدمة في حل المشكلات والبرمجة", "title_en": "Introduction to Problem-Solving and Programming", "summary_ar": "الخوارزميات، مراحل كتابة البرنامج، المخططات الانسيابية، لغات البرمجة، وأنواع الأخطاء.", "summary_en": "Algorithms, program design phases, flowcharts, programming languages, and error types."}, {"id": 2, "num": "2", "icon": "🔢", "color": "#0891b2", "title_ar": "البرمجة الأساسية", "title_en": "Elementary Programming", "summary_ar": "المتغيرات، الإدخال، المعرّفات، الأنواع الرقمية، المعاملات والأسبقية، التحويل بين الأنواع.", "summary_en": "Variables, input, identifiers, numeric types, operators and precedence, type conversion."}, {"id": 3, "num": "3", "icon": "📐", "color": "#7c3aed", "title_ar": "الدوال الرياضية والنصوص", "title_en": "Mathematical Functions and Strings", "summary_ar": "الدوال المدمجة، وحدة math، النصوص وتسلسلات الهروب، ودالة format بالتفصيل.", "summary_en": "Built-in functions, the math module, strings and escape sequences, and the format function."}, {"id": 4, "num": "4", "icon": "🔀", "color": "#059669", "title_ar": "الجمل الشرطية (Selections)", "title_en": "Selections", "summary_ar": "القيم المنطقية، الأعداد العشوائية، if و if-else و if-elif-else، المعاملات المنطقية، والتعبير الشرطي.", "summary_en": "Booleans, random numbers, if statements, logical operators, and conditional expressions."}, {"id": 5, "num": "5", "icon": "🔁", "color": "#dc2626", "title_ar": "الحلقات (Loops)", "title_en": "Loops", "summary_ar": "حلقة while وحلقة for ودالة range، الحلقات المتداخلة، و break و continue.", "summary_en": "while and for loops, the range function, nested loops, break and continue."}, {"id": 6, "num": "6", "icon": "🧱", "color": "#ea580c", "title_ar": "الدوال (Functions)", "title_en": "Functions", "summary_ar": "تعريف الدوال واستدعاؤها، المعاملات، القيم المرجعة، قيمة None، ومكدّس الاستدعاء.", "summary_en": "Defining and calling functions, parameters, return values, None, and the call stack."}, {"id": 7, "num": "7", "icon": "🤖", "color": "#6366f1", "title_ar": "البرمجة بمساعدة الذكاء الاصطناعي", "title_en": "AI-Assisted Problem Solving and Programming", "summary_ar": "الذكاء الاصطناعي التوليدي، حدوده ومشاكله، الاستخدام المسؤول، أمن البيانات، و GitHub Copilot.", "summary_en": "Generative AI, limitations, responsible use, data security, and GitHub Copilot."}];
+</script>
+<script>
+/* ===========================================================
+   CPIT 110 — منطق الواجهة: اللغة، تلوين الكود، ومحرّك الكويز
+   =========================================================== */
+
+/* ------------------------------------------------ اللغة */
+(function () {
+    const saved = localStorage.getItem('cpit110_lang');
+    if (saved === 'en') document.body.classList.add('lang-en');
+
+    const btn = document.getElementById('langBtn');
+    function sync() {
+        const en = document.body.classList.contains('lang-en');
+        document.documentElement.lang = en ? 'en' : 'ar';
+        document.documentElement.dir = en ? 'ltr' : 'rtl';
+        if (btn) btn.textContent = en ? 'ع' : 'EN';
+    }
+    sync();
+    if (btn) {
+        btn.addEventListener('click', () => {
+            document.body.classList.toggle('lang-en');
+            localStorage.setItem('cpit110_lang',
+                document.body.classList.contains('lang-en') ? 'en' : 'ar');
+            sync();
+        });
+    }
+})();
+
+function isEN() { return document.body.classList.contains('lang-en'); }
+function T(ar, en) { return isEN() ? en : ar; }
+
+/* ------------------------------------------------ تلوين بسيط للكود */
+/** يطبّق الدالة على النص الواقع خارج وسوم HTML فقط. */
+function outsideTags(html, fn) {
+    return html.split(/(<[^>]*>)/).map(p => p.charAt(0) === '<' ? p : fn(p)).join('');
+}
+
+function highlightCode() {
+    const KW = ['def', 'return', 'if', 'elif', 'else', 'for', 'while', 'in', 'not',
+        'and', 'or', 'break', 'continue', 'import', 'print', 'input', 'eval',
+        'int', 'float', 'str', 'bool', 'range', 'format', 'True', 'False', 'None',
+        'max', 'min', 'abs', 'round', 'pow'];
+    document.querySelectorAll('pre.code').forEach(pre => {
+        if (pre.dataset.hl) return;
+        pre.dataset.hl = '1';
+        let html = pre.textContent
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        html = html.replace(/(#[^\n]*)/g, '\u0000C\u0001$1\u0000/\u0001');
+        html = outsideTags(html, part =>
+            part.replace(/("[^"\n]*"|'[^'\n]*')/g, '\u0000S\u0001$1\u0000/\u0001'));
+
+        // الكلمات المفتاحية والأرقام تُلوَّن خارج الوسوم فقط،
+        // حتى لا تُلمس أسماء الأصناف داخل <span class="str"> مثلاً.
+        html = outsideTags(html, part =>
+            part.replace(/\b(\d+\.?\d*)\b/g, '\u0000N\u0001$1\u0000/\u0001'));
+        html = outsideTags(html, part => {
+            KW.forEach(k => {
+                part = part.replace(new RegExp('\\b' + k + '\\b', 'g'),
+                    '\u0000K\u0001' + k + '\u0000/\u0001');
+            });
+            return part;
+        });
+        const CLS = {C: 'cmt', S: 'str', N: 'num', K: 'kw'};
+        html = html.replace(/\u0000([CSNK])\u0001/g, (m, c) => '<span class="' + CLS[c] + '">')
+                   .replace(/\u0000\/\u0001/g, '</span>');
+        pre.innerHTML = html;
+    });
+}
+
+/* ------------------------------------------------ محرّك الكويز */
+const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+
+function startQuiz(questions, box, progressKey) {
+    if (!questions.length) {
+        box.innerHTML = '<p>' + T('لا توجد أسئلة.', 'No questions.') + '</p>';
+        return;
+    }
+    questions = questions.map(q => Object.assign({}, q,
+        {options: q.options.slice().sort(() => Math.random() - 0.5)}));
+    runQuiz(questions, box, progressKey);
+}
+
+function runQuiz(questions, box, progressKey) {
+    let idx = 0, score = 0, answered = false;
+    const log = [];
+
+    function render() {
+        const q = questions[idx];
+        answered = false;
+
+        box.innerHTML = `
+            <div class="q-head">
+                <span class="q-counter">${T('سؤال', 'Question')} ${idx + 1} / ${questions.length}</span>
+                <span style="color:#64748b">${T('الصحيحة', 'Correct')}: <b>${score}</b></span>
+            </div>
+            <div class="q-progress"><i style="width:${(idx / questions.length) * 100}%"></i></div>
+            <div class="q-text">${esc(q.q_en)}</div>
+            <div class="q-text-ar">${esc(q.q_ar)}</div>
+            <div id="opts"></div>
+            <div class="feedback" id="fb"></div>
+            <div style="margin-top:16px; text-align:end">
+                <button class="btn" id="nextBtn" disabled>
+                    ${idx + 1 === questions.length ? T('إظهار النتيجة', 'Show result') : T('التالي', 'Next')}
+                </button>
+            </div>`;
+
+        const opts = box.querySelector('#opts');
+        q.options.forEach((o, i) => {
+            const b = document.createElement('button');
+            b.className = 'opt';
+            b.dataset.oid = o.id;
+            b.innerHTML = '<span class="letter">' + LETTERS[i] + '</span>' + esc(o.text);
+            b.addEventListener('click', () => choose(b, o, q));
+            opts.appendChild(b);
+        });
+
+        box.querySelector('#nextBtn').addEventListener('click', () => {
+            idx++;
+            if (idx < questions.length) render(); else finish();
+        });
+    }
+
+    function choose(btn, opt, q) {
+        if (answered) return;
+        answered = true;
+        const ok = opt.id === q.answer;
+        if (ok) score++;
+
+        box.querySelectorAll('.opt').forEach(b => {
+            b.disabled = true;
+            if (b.dataset.oid === q.answer) b.classList.add('correct');
+        });
+        if (!ok) btn.classList.add('wrong');
+
+        const fb = box.querySelector('#fb');
+        fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+        fb.innerHTML = '<b>' + (ok ? T('إجابة صحيحة ✅', 'Correct ✅')
+                                   : T('إجابة خاطئة ❌', 'Incorrect ❌')) + '</b>' + esc(q.explain);
+
+        log.push({q: q, ok: ok, picked: opt.text});
+        box.querySelector('#nextBtn').disabled = false;
+    }
+
+    function finish() {
+        const pct = Math.round(score / questions.length * 100);
+        let msg;
+        if (pct >= 90) msg = T('ممتاز! جاهز للاختبار 🎉', 'Excellent! Ready for the exam 🎉');
+        else if (pct >= 70) msg = T('جيد جداً — راجع الأخطاء وكرّر', 'Very good — review your mistakes');
+        else if (pct >= 50) msg = T('تحتاج مراجعة إضافية للدرس', 'You need more revision');
+        else msg = T('ارجع للدرس واقرأه مرة ثانية قبل الإعادة', 'Re-read the lesson before trying again');
+
+        const wrong = log.filter(l => !l.ok);
+        box.innerHTML = `
+            <div class="result">
+                <div class="score">${score} / ${questions.length}</div>
+                <div class="pct">${pct}% — ${msg}</div>
+                <button class="btn gold" id="againBtn">${T('إعادة المحاولة', 'Try again')}</button>
+                <a class="btn ghost" href="/">${T('الرئيسية', 'Home')}</a>
+            </div>
+            ${wrong.length ? '<h3 style="color:#0f2d5c">' +
+                T('الأسئلة التي أخطأت فيها', 'Questions you got wrong') + '</h3>' : ''}
+            <div id="review"></div>`;
+
+        const rv = box.querySelector('#review');
+        wrong.forEach(l => {
+            const correct = l.q.options.find(o => o.id === l.q.answer);
+            const d = document.createElement('div');
+            d.className = 'review-item bad';
+            d.innerHTML = '<div class="rq">' + esc(l.q.q_en) + '</div>' +
+                '<div class="ra">❌ ' + T('إجابتك', 'Your answer') + ': ' + esc(l.picked) + '</div>' +
+                '<div class="ra">✅ ' + T('الصحيح', 'Correct') + ': ' + esc(correct.text) + '</div>' +
+                '<div class="ra">💡 ' + esc(l.q.explain) + '</div>';
+            rv.appendChild(d);
+        });
+
+        box.querySelector('#againBtn').addEventListener('click', () => {
+            idx = 0; score = 0; log.length = 0;
+            questions.forEach(q => q.options.sort(() => Math.random() - 0.5));
+            render();
+        });
+
+        if (progressKey !== undefined && progressKey !== null) {
+            saveProgress(progressKey, score, questions.length);
+        }
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+
+    render();
+}
+
+function esc(s) {
+    return String(s === undefined || s === null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+</script>
+<script>
+/* ---------- التقدّم محلياً ---------- */
+function loadProgress() {
+    try { return JSON.parse(localStorage.getItem('cpit110_prog') || '{}'); }
+    catch (e) { return {}; }
+}
+function saveProgress(key, score, total) {
+    const p = loadProgress();
+    const r = p[key] || {best: 0, attempts: 0};
+    r.attempts++; r.last = score; r.total = total;
+    if (score > r.best) r.best = score;
+    p[key] = r;
+    try { localStorage.setItem('cpit110_prog', JSON.stringify(p)); } catch (e) {}
+    renderGrid();
+}
+
+/* ---------- بطاقات الشباتر ---------- */
+function renderGrid() {
+    const p = loadProgress();
+    const g = document.getElementById('chGrid');
+    if (!g) return;
+    g.innerHTML = '';
+    CHAPTERS_META.forEach(c => {
+        const total = ALL_QUESTIONS.filter(q => q.chapter === c.id).length;
+        const rec = p[c.id] || {best: 0, attempts: 0};
+        const pct = total ? Math.round(rec.best / total * 100) : 0;
+        const d = document.createElement('div');
+        d.className = 'ch-card';
+        d.style.borderTopColor = c.color;
+        d.innerHTML =
+          '<div class="ch-top"><span class="ch-icon">' + c.icon + '</span><div>' +
+          '<div class="ch-num">CHAPTER ' + c.num + '</div>' +
+          '<h3><span class="ar">' + c.title_ar + '</span><span class="en">' + c.title_en + '</span></h3>' +
+          '</div></div>' +
+          '<p><span class="ar">' + c.summary_ar + '</span><span class="en">' + c.summary_en + '</span></p>' +
+          '<div class="bar"><i style="width:' + pct + '%;background:' + c.color + '"></i></div>' +
+          '<div class="ch-meta"><span>' + total + ' <span class="ar">سؤال</span><span class="en">questions</span></span>' +
+          '<span>' + (rec.attempts ? (T('أفضل نتيجة', 'Best') + ': ' + rec.best + '/' + total)
+                                   : T('لم تبدأ بعد', 'Not started')) + '</span></div>' +
+          '<button class="btn" style="background:' + c.color + '" data-nav="ch' + c.id + '">' +
+          '<span class="ar">ادخل الشابتر</span><span class="en">Open chapter</span></button>';
+        g.appendChild(d);
+    });
+    const ex = loadProgress().exam;
+    const st = document.getElementById('solvedStat');
+    if (st) st.textContent = ex ? (ex.best + '/' + ex.total) : '—';
+}
+
+/* ---------- التنقل ---------- */
+function go(view) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('on'));
+    const el = document.getElementById('v-' + view);
+    (el || document.getElementById('v-home')).classList.add('on');
+    document.querySelectorAll('nav.main-nav a').forEach(a =>
+        a.classList.toggle('active', a.dataset.nav === view));
+    window.scrollTo({top: 0});
+    highlightCode();
+}
+document.addEventListener('click', e => {
+    const t = e.target.closest('[data-nav]');
+    if (!t) return;
+    e.preventDefault();
+    go(t.dataset.nav);
+});
+
+/* ---------- كويز كل شابتر ---------- */
+CHAPTERS_META.forEach(c => {
+    const root = document.getElementById('v-ch' + c.id);
+    if (!root) return;
+    const tabs = root.querySelectorAll('.tab');
+    const lesson = root.querySelector('#view-lesson');
+    const quizV = root.querySelector('#view-quiz');
+    const box = root.querySelector('#quizBox');
+    let started = false;
+
+    function show(name) {
+        tabs.forEach(t => t.classList.toggle('active', t.dataset.view === name));
+        lesson.style.display = name === 'lesson' ? '' : 'none';
+        quizV.style.display = name === 'quiz' ? '' : 'none';
+        window.scrollTo({top: 0});
+        if (name === 'quiz' && !started) {
+            started = true;
+            startQuiz(ALL_QUESTIONS.filter(q => q.chapter === c.id), box, c.id);
+        }
+    }
+    tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.view)));
+    const gq = root.querySelector('#goQuiz');
+    if (gq) gq.addEventListener('click', () => show('quiz'));
+
+    root.querySelectorAll('.section > h2').forEach(h =>
+        h.addEventListener('click', () => h.parentElement.classList.toggle('closed')));
+    const ea = root.querySelector('#expandAll'), ca = root.querySelector('#collapseAll');
+    if (ea) ea.addEventListener('click', () =>
+        root.querySelectorAll('.section').forEach(s => s.classList.remove('closed')));
+    if (ca) ca.addEventListener('click', () =>
+        root.querySelectorAll('.section').forEach(s => s.classList.add('closed')));
+});
+
+/* ---------- الاختبار الشامل ---------- */
+const picked = new Set(CHAPTERS_META.map(c => c.id));
+let examCount = 25;
+(function () {
+    const chips = document.getElementById('chips');
+    CHAPTERS_META.forEach(c => {
+        const b = document.createElement('button');
+        b.className = 'chip on'; b.type = 'button'; b.dataset.id = c.id;
+        b.innerHTML = c.icon + ' <span class="ar">شابتر ' + c.num + '</span><span class="en">Ch ' + c.num + '</span>';
+        b.addEventListener('click', () => {
+            const id = c.id;
+            if (picked.has(id) && picked.size > 1) { picked.delete(id); b.classList.remove('on'); }
+            else { picked.add(id); b.classList.add('on'); }
+        });
+        chips.appendChild(b);
+    });
+    document.querySelectorAll('#counts .chip').forEach(c => {
+        c.addEventListener('click', () => {
+            document.querySelectorAll('#counts .chip').forEach(x => x.classList.remove('on'));
+            c.classList.add('on');
+            examCount = parseInt(c.dataset.n);
+        });
+    });
+    document.getElementById('startExam').addEventListener('click', () => {
+        let pool = ALL_QUESTIONS.filter(q => picked.has(q.chapter));
+        pool = pool.slice().sort(() => Math.random() - 0.5).slice(0, Math.min(examCount, pool.length));
+        startQuiz(pool, document.getElementById('examBox'), 'exam');
+    });
+})();
+
+/* ---------- المختبر ---------- */
+function pyDiv(a, b) { return Math.floor(a / b); }
+function pyMod(a, b) { return a - b * Math.floor(a / b); }
+
+document.getElementById('opRun').addEventListener('click', () => {
+    const a = parseFloat(document.getElementById('opA').value);
+    const b = parseFloat(document.getElementById('opB').value);
+    const s = document.getElementById('opSign').value;
+    const out = document.getElementById('opOut');
+    let r, note = '';
+    if ((s === '/' || s === '//' || s === '%') && b === 0) {
+        out.innerHTML = '<span class="err">ZeroDivisionError: division by zero</span>'; return;
+    }
+    if (s === '+') r = a + b;
+    else if (s === '-') r = a - b;
+    else if (s === '*') r = a * b;
+    else if (s === '/') { r = a / b; note = '   (float)'; }
+    else if (s === '//') { r = pyDiv(a, b); note = '   (int)'; }
+    else if (s === '%') r = pyMod(a, b);
+    else r = Math.pow(a, b);
+    let shown = r;
+    if (s === '/' && Number.isInteger(r)) shown = r.toFixed(1);
+    out.textContent = a + ' ' + s + ' ' + b + '\n→ ' + shown + note;
+});
+
+document.getElementById('fmtRun').addEventListener('click', () => {
+    const v = parseFloat(document.getElementById('fmtVal').value);
+    const sp = document.getElementById('fmtSpec').value.trim();
+    const out = document.getElementById('fmtOut');
+    const m = sp.match(/^(<|>)?(\d*)(?:\.(\d+))?([fds%])$/);
+    if (isNaN(v) || !m) { out.innerHTML = '<span class="err">صيغة غير صحيحة — مثال: 8.3f</span>'; return; }
+    const align = m[1] || '>', width = parseInt(m[2] || '0'), prec = m[3] === undefined ? null : parseInt(m[3]);
+    const code = m[4];
+    let s;
+    if (code === 'f') s = v.toFixed(prec === null ? 6 : prec);
+    else if (code === '%') s = (v * 100).toFixed(prec === null ? 6 : prec) + '%';
+    else if (code === 'd') s = String(Math.trunc(v));
+    else s = String(v);
+    while (s.length < width) s = align === '<' ? s + ' ' : ' ' + s;
+    out.textContent = 'format(' + v + ', "' + sp + '")\n→ [' + s + ']\n→ ' +
+        s.replace(/ /g, '␣') + '   (len = ' + s.length + ')';
+});
+
+document.getElementById('rgRun').addEventListener('click', () => {
+    const a = parseInt(document.getElementById('rgA').value);
+    const b = parseInt(document.getElementById('rgB').value);
+    const k = parseInt(document.getElementById('rgK').value);
+    const out = document.getElementById('rgOut');
+    if (!k) { out.innerHTML = '<span class="err">ValueError: range() arg 3 must not be zero</span>'; return; }
+    const seq = [];
+    for (let i = a; k > 0 ? i < b : i > b; i += k) { seq.push(i); if (seq.length > 300) break; }
+    out.textContent = 'range(' + a + ', ' + b + ', ' + k + ')\n→ [' + seq.join(', ') + ']\n→ ' +
+        T('عدد العناصر', 'length') + ': ' + seq.length;
+});
+
+document.getElementById('boolRun').addEventListener('click', () => {
+    const raw = document.getElementById('boolExpr').value;
+    const out = document.getElementById('boolOut');
+    if (!/^[\sA-Za-z0-9()!=<>+\-*/%.]+$/.test(raw)) {
+        out.innerHTML = '<span class="err">' + T('استخدم أرقاماً ومعاملات فقط', 'Use numbers and operators only') + '</span>';
+        return;
+    }
+    let js = raw.replace(/\bTrue\b/g, 'true').replace(/\bFalse\b/g, 'false')
+               .replace(/\bnot\b/g, '!').replace(/\band\b/g, '&&').replace(/\bor\b/g, '||');
+    if (/[A-Za-z_]/.test(js.replace(/true|false/g, ''))) {
+        out.innerHTML = '<span class="err">NameError</span>'; return;
+    }
+    try {
+        const r = Function('"use strict";return (' + js + ')')();
+        out.textContent = raw + '\n→ ' + (r === true ? 'True' : r === false ? 'False' : r);
+    } catch (e) {
+        out.innerHTML = '<span class="err">SyntaxError</span>';
+    }
+});
+
+document.getElementById('whRun').addEventListener('click', () => {
+    const n = Math.min(12, Math.max(1, parseInt(document.getElementById('whN').value) || 1));
+    const lines = ['count = 0'];
+    let count = 0;
+    while (count < n) {
+        lines.push('(' + count + ' < ' + n + ') ' + T('صحيح', 'True') + '  →  print  →  count = ' + (count + 1));
+        count++;
+    }
+    lines.push('(' + count + ' < ' + n + ') ' + T('خطأ → تنتهي الحلقة', 'False → loop ends'));
+    lines.push('', T('عدد مرات الطباعة', 'Times printed') + ': ' + n);
+    document.getElementById('whOut').textContent = lines.join('\n');
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+    if (confirm(T('تصفير كل التقدّم المحفوظ؟', 'Reset all saved progress?'))) {
+        try { localStorage.removeItem('cpit110_prog'); } catch (e) {}
+        renderGrid();
+    }
+});
+
+renderGrid();
+highlightCode();
+go('home');
+</script>
+</body>
+</html>

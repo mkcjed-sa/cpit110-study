@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}الاختبار الشامل — CPIT 110{% endblock %}
+
+{% block content %}
+<div class="page-head" style="border-inline-start:6px solid #f2b705">
+    <span class="ch-icon">🎯</span>
+    <div>
+        <small>FULL EXAM</small>
+        <h1><span class="ar">الاختبار الشامل</span><span class="en">Full Exam</span></h1>
+    </div>
+</div>
+
+<div class="quiz-wrap" id="examBox">
+    <div id="setup">
+        <p>
+            <span class="ar">أسئلة عشوائية من بنك يحتوي {{ total_q }} سؤالاً، بنفس نظام كويزات المقرر.
+                اختر الشباتر وعدد الأسئلة ثم ابدأ.</span>
+            <span class="en">Random questions from a bank of {{ total_q }}, in the same format as the course quizzes.</span>
+        </p>
+
+        <h3 style="color:#0f2d5c; margin-bottom:8px">
+            <span class="ar">الشباتر المشمولة</span><span class="en">Chapters included</span></h3>
+        <div class="chips" id="chips">
+            {% for ch in chapters %}
+            <button class="chip on" type="button" data-id="{{ ch.id }}">
+                {{ ch.icon }} <span class="ar">شابتر {{ ch.num }}</span><span class="en">Ch {{ ch.num }}</span>
+            </button>
+            {% endfor %}
+        </div>
+
+        <h3 style="color:#0f2d5c; margin:16px 0 8px">
+            <span class="ar">عدد الأسئلة</span><span class="en">Number of questions</span></h3>
+        <div class="chips" id="counts">
+            <button class="chip" type="button" data-n="10">10</button>
+            <button class="chip on" type="button" data-n="25">25</button>
+            <button class="chip" type="button" data-n="40">40</button>
+            <button class="chip" type="button" data-n="76">
+                <span class="ar">الكل</span><span class="en">All</span></button>
+        </div>
+
+        <div style="margin-top:22px">
+            <button class="btn gold" id="startExam" type="button">
+                <span class="ar">ابدأ الاختبار</span><span class="en">Start the exam</span></button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let picked = new Set({{ chapters|map(attribute='id')|list|tojson }});
+let count = 25;
+
+document.querySelectorAll('#chips .chip').forEach(c => {
+    c.addEventListener('click', () => {
+        const id = parseInt(c.dataset.id);
+        if (picked.has(id) && picked.size > 1) { picked.delete(id); c.classList.remove('on'); }
+        else { picked.add(id); c.classList.add('on'); }
+    });
+});
+
+document.querySelectorAll('#counts .chip').forEach(c => {
+    c.addEventListener('click', () => {
+        document.querySelectorAll('#counts .chip').forEach(x => x.classList.remove('on'));
+        c.classList.add('on');
+        count = parseInt(c.dataset.n);
+    });
+});
+
+document.getElementById('startExam').addEventListener('click', () => {
+    const box = document.getElementById('examBox');
+    const url = '/api/exam?count=' + count + '&chapters=' + [...picked].join(',');
+    startQuiz(url, box, 'exam');
+});
+</script>
+{% endblock %}

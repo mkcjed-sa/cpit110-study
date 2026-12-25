@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}CPIT 110 — الرئيسية{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>
+        <span class="ar">مراجعة مقرر حل المشكلات والبرمجة</span>
+        <span class="en">Problem Solving and Programming — Revision</span>
+    </h1>
+    <p>
+        <span class="ar">سبعة شباتر كاملة من سلايدات المقرر، مع أسئلة بنفس نظام كويزات الدكتور، ومختبر تفاعلي لتجربة الأوامر.</span>
+        <span class="en">Seven chapters from the course slides, questions in the same format as the course quizzes, and an interactive lab.</span>
+    </p>
+
+    <div class="stat-row">
+        <div class="stat">
+            <b>{{ chapters|length }}</b>
+            <small class="ar">شابتر</small><small class="en">Chapters</small>
+        </div>
+        <div class="stat">
+            <b>{{ total_q }}</b>
+            <small class="ar">سؤال</small><small class="en">Questions</small>
+        </div>
+        <div class="stat">
+            <b id="solvedStat">—</b>
+            <small class="ar">أفضل نتيجة شاملة</small><small class="en">Best exam score</small>
+        </div>
+    </div>
+
+    <div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap">
+        <a class="btn gold" href="/exam">
+            <span class="ar">ابدأ اختباراً شاملاً</span><span class="en">Start a full exam</span></a>
+        <a class="btn ghost" href="/lab">
+            <span class="ar">جرّب المختبر</span><span class="en">Open the lab</span></a>
+        <button class="btn ghost" id="resetBtn" type="button">
+            <span class="ar">تصفير التقدّم</span><span class="en">Reset progress</span></button>
+    </div>
+</section>
+
+<div class="grid">
+    {% for s in stats %}
+    {% set ch = s.chapter %}
+    <div class="ch-card" style="border-top-color: {{ ch.color }}">
+        <div class="ch-top">
+            <span class="ch-icon">{{ ch.icon }}</span>
+            <div>
+                <div class="ch-num">CHAPTER {{ ch.num }}</div>
+                <h3>
+                    <span class="ar">{{ ch.title_ar }}</span>
+                    <span class="en">{{ ch.title_en }}</span>
+                </h3>
+            </div>
+        </div>
+        <p>
+            <span class="ar">{{ ch.summary_ar }}</span>
+            <span class="en">{{ ch.summary_en }}</span>
+        </p>
+
+        <div class="bar">
+            <i style="width: {{ (100 * s.best / s.total)|round(0, 'floor') if s.total else 0 }}%;
+                      background: {{ ch.color }}"></i>
+        </div>
+        <div class="ch-meta">
+            <span>
+                <span class="ar">{{ s.total }} سؤال</span>
+                <span class="en">{{ s.total }} questions</span>
+            </span>
+            <span>
+                {% if s.attempts %}
+                    <span class="ar">أفضل نتيجة: {{ s.best }}/{{ s.total }}</span>
+                    <span class="en">Best: {{ s.best }}/{{ s.total }}</span>
+                {% else %}
+                    <span class="ar">لم تبدأ بعد</span><span class="en">Not started</span>
+                {% endif %}
+            </span>
+        </div>
+
+        <a class="btn" href="/chapter/{{ ch.id }}" style="background: {{ ch.color }}">
+            <span class="ar">ادخل الشابتر</span><span class="en">Open chapter</span>
+        </a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+fetch('/api/progress').then(r => r.json()).then(p => {
+    const ex = p.exam;
+    if (ex) document.getElementById('solvedStat').textContent = ex.best + '/' + ex.total;
+});
+document.getElementById('resetBtn').addEventListener('click', () => {
+    const msg = document.body.classList.contains('lang-en')
+        ? 'Reset all saved progress?' : 'تصفير كل التقدّم المحفوظ؟';
+    if (confirm(msg)) {
+        fetch('/api/reset', {method: 'POST'}).then(() => location.reload());
+    }
+});
+</script>
+{% endblock %}
